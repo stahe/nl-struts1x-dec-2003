@@ -1,0 +1,1883 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Inleiding tot STRUTS 1.x aan de hand van voorbeelden">
+      
+      
+        <meta name="author" content="Serge Tahé">
+      
+      
+        <link rel="canonical" href="https://stahe.github.io/nl-struts1x-dec-2003/-toepassing-quiest.html">
+      
+      
+        <link rel="prev" href="formulieren-html.html">
+      
+      
+        <link rel="next" href="een-plug-in-maken.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.0">
+    
+    
+      
+        <title>7. Toepassing QuiEst - Inleiding tot STRUTS 1.x aan de hand van voorbeelden</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.618322db.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EBZC3JVJNR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var siteName = "Inleiding tot STRUTS 1.x aan de hand van voorbeelden";
+    gtag('config', 'G-EBZC3JVJNR', {
+        'page_title': siteName
+    });
+  </script>
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#7-toepassing-quiest" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="index.html" title="Inleiding tot STRUTS 1.x aan de hand van voorbeelden" class="md-header__button md-logo" aria-label="Inleiding tot STRUTS 1.x aan de hand van voorbeelden" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Inleiding tot STRUTS 1.x aan de hand van voorbeelden
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              7.  Toepassing QuiEst
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Overschakelen naar donkere modus"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Overschakelen naar donkere modus" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Overschakelen naar lichte modus"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Overschakelen naar lichte modus" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://stahe.github.io/nl-struts1x-dec-2003" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="Inleiding tot STRUTS 1.x aan de hand van voorbeelden" class="md-nav__button md-logo" aria-label="Inleiding tot STRUTS 1.x aan de hand van voorbeelden" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Inleiding tot STRUTS 1.x aan de hand van voorbeelden
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://stahe.github.io/nl-struts1x-dec-2003" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Welkom
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="algemeen.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Algemeen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="de-struts-toepassing-personeel.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. De Struts-toepassing ‘personeel’
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="verwerking-van-het-formulier-door-de-controller.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Verwerking van het formulier door de controller
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="gebruik-van-dynamische-formulieren.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Gebruik van dynamische formulieren
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="dynamische-formulieren-met-integriteitsbeperkingen.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Dynamische formulieren met integriteitsbeperkingen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="formulieren-html.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Formulieren HTML
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7.  Toepassing QuiEst
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="-toepassing-quiest.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7.  Toepassing QuiEst
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#71-de-klasse-users" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1. De klasse users
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#72-de-webapplicatie-die" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2. De webapplicatie die
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#73-de-architectuur-van-de-applicatie" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3. De architectuur van de applicatie
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#74-de-configuratiebestanden-van-de-webapplicatie" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.4. De configuratiebestanden van de webapplicatie
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7.4. De configuratiebestanden van de webapplicatie">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#741-het-bestand-serverxml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.4.1. Het bestand server.xml
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#742-het-bestand-webxml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.4.2. Het bestand web.xml
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#743-het-bestand-struts-configxml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.4.3. Het bestand struts-config.xml
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#744-de-formulierobjecten-beans-van-de-applicatie" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.4.4. De formulierobjecten (beans) van de applicatie
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#745-de-acties-van-de-applicatie" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.4.5. De acties van de applicatie
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#746-het-berichtenbestand-van-de-applicatie" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.4.6. Het berichtenbestand van de applicatie
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#75-de-code-van-de-weergaven" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.5. De code van de weergaven
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7.5. De code van de weergaven">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#751-de-weergave-loginsjsp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.5.1. De weergave logins.jsp
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#752-het-scherm-infosjsp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.5.2. Het scherm infos.jsp
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#753-de-weergave-erreursjsp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.5.3. De weergave erreurs.jsp
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#76-de-java-klassen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.6. De Java-klassen
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7.6. De Java-klassen">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#761-de-klasse-quiest2actionservlet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.6.1. De klasse Quiest2ActionServlet
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#762-de-klasse-setuploginsaction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.6.2. De klasse SetupLoginsAction
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#763-de-klassen-infosloginbean-en-infosloginaction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.6.3. De klassen InfosLoginBean en InfosLoginAction
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#77-implementatie" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.7. Implementatie
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#78-conclusie" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.8. Conclusie
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="een-plug-in-maken.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Een plug-in maken
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="gebruik-van-een-gegevensbron.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Gebruik van een gegevensbron
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="bijlagen.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Bijlagen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="7-toepassing-quiest">7. <span style="color: #365f91">Toepassing QuiEst</span></h1>
+<p>We beschrijven hier een Struts-toepassing die iets geavanceerder is dan de voorgaande, die juist eenvoudig moesten zijn om leerzaam te zijn.</p>
+<h2 id="71-de-klasse-users">7.1. <span style="color: #4f81bd">De klasse <code>users</code></span></h2>
+<p>Er is een Java-klasse beschikbaar die de gegevens van de gebruikers van een Unix-machine opslaat. Deze gegevens worden opgeslagen in drie specifieke bestanden:</p>
+<ul>
+  <li><b>/etc/passwd</b>: lijst met gebruikers
+  </li>
+  <li><b>/etc/group</b>: lijst met groepen
+  </li>
+  <li><b>/etc/aliases</b>: lijst met e-mailaliassen
+  </li>
+</ul>
+
+<p>De inhoud van deze drie bestanden is als volgt:</p>
+<p><strong><mark style="background-color: #fff5ce">- /etc/passwd</mark></strong></p>
+<p>De regels in dit bestand hebben de volgende vorm:</p>
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="font-style:italic">login:pwd:uid:gid:id:dir:shell</span></span></span>
+</code></pre></div>
+
+<p>met</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>login
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">gebruikersnaam</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>pwd
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">zijn versleutelde wachtwoord</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>uid
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">zijn gebruikersnummer</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>gid
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">zijn groepsnummer</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>id
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">zijn identiteit</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>dir
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">zijn inlogmap</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>shell
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">zijn command-interpreter</div></td></tr></table>
+
+<p>De regel voor een gebruiker zou er dus als volgt uit kunnen zien:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>dupond:xg675SDFEkl09:110:57:Guillaume Dupond:/home/iup2-auto/dupond:/bin/bash
+</code></pre></div>
+<p>De vorige gebruiker heeft nummer 110 en behoort tot groep 57. De definitie van groep 57 is te vinden in het bestand <em>/etc/group</em>.</p>
+<p><strong><mark style="background-color: #fff5ce">- /etc/group</mark></strong></p>
+<p>De regels in dit bestand hebben de volgende vorm:</p>
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="font-style:italic">nomGroupe:pwd:gid:membre1,membre2,....</span></span></span>
+</code></pre></div>
+
+<p>met</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>nomGroupe
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">groepsnaam</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>pwd
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">het versleutelde wachtwoord – meestal is dit veld leeg</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>gid
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">het groepsnummer</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>membrei
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">gebruikerslogins – dit veld kan leeg zijn</div></td></tr></table>
+
+<p>De regel van de vorige groep 57 zou er dus als volgt uit kunnen zien:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>iup2-auto::57:
+</code></pre></div>
+<p>wat aangeeft dat groep 57 de naam <em>iup2-auto</em> draagt.</p>
+<p><strong><mark style="background-color: #fff5ce">- /etc/aliases</mark></strong></p>
+<p>De regels in dit bestand hebben de volgende vorm:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>alias:[tab]login
+</code></pre></div>
+<p>met</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>alias
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">alias</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>[tab]
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">een of meer tabbladen</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>login
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">de gebruikersnaam van de gebruiker aan wie de alias toebehoort</div></td></tr></table>
+
+<p>De regel</p>
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="font-weight:bold">guillaume.dupond:    dupond</span></span></span>
+</code></pre></div>
+
+<p>betekent dat de alias <em>guillaume.dupond</em> toebehoort aan de gebruiker met login <em>dupond</em>. Ter herinnering: aliassen worden gebruikt in e-mailadressen. Als in het vorige voorbeeld de Unix-machine dus <em>shiva.istia.univ-angers.fr</em> heet, wordt een e-mail gericht aan <em>guillaume.dupond@shiva.istia.univ-angers.fr</em> zal worden afgeleverd in de mailbox van de gebruiker met login <em>dupond</em> op deze machine.</p>
+<p>We zullen ons hier niet bezighouden met de volledige interface van de klasse <code>**users**</code>, maar alleen met de constructor en enkele methoden: </p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">java.io.</span><span class="o">*</span><span class="p">;</span>
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.</span><span class="o">*</span><span class="p">;</span>
+<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>
+<a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="n">public</span> <span class="k">class</span><span class="w"> </span><span class="nc">users</span><span class="p">{</span>
+<a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a>
+<a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a>
+<a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a>   <span class="o">//</span> <span class="n">attributen</span>
+<a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a>  <span class="n">private</span> <span class="n">Hashtable</span> <span class="n">usersByLogin</span><span class="o">=</span><span class="n">new</span> <span class="n">Hashtable</span><span class="p">();</span>       <span class="o">//</span> <span class="n">login</span> <span class="o">--&gt;</span> <span class="n">login</span><span class="p">,</span> <span class="n">wachtwoord</span><span class="p">,</span> <span class="o">...</span><span class="p">,</span> <span class="nb">map</span>
+<a id="__codelineno-17-9" name="__codelineno-17-9" href="#__codelineno-17-9"></a>    <span class="n">private</span> <span class="n">ArrayList</span> <span class="n">erreurs</span><span class="o">=</span><span class="n">new</span> <span class="n">ArrayList</span><span class="p">();</span>             <span class="o">//</span> <span class="n">lijst</span> <span class="n">met</span> <span class="n">foutmeldingen</span>
+<a id="__codelineno-17-10" name="__codelineno-17-10" href="#__codelineno-17-10"></a>
+<a id="__codelineno-17-11" name="__codelineno-17-11" href="#__codelineno-17-11"></a><span class="o">....</span>
+<a id="__codelineno-17-12" name="__codelineno-17-12" href="#__codelineno-17-12"></a>
+<a id="__codelineno-17-13" name="__codelineno-17-13" href="#__codelineno-17-13"></a>   <span class="o">//</span> <span class="n">constructor</span>
+<a id="__codelineno-17-14" name="__codelineno-17-14" href="#__codelineno-17-14"></a>  <span class="n">public</span> <span class="n">users</span><span class="p">(</span><span class="n">String</span> <span class="n">usersFileName</span><span class="p">,</span> <span class="n">String</span> <span class="n">groupsFileName</span><span class="p">,</span> <span class="n">String</span> <span class="n">aliasesFileName</span><span class="p">)</span> <span class="n">throws</span> <span class="ne">Exception</span> <span class="p">{</span>
+<a id="__codelineno-17-15" name="__codelineno-17-15" href="#__codelineno-17-15"></a>        <span class="o">//</span> <span class="n">usersFileName</span><span class="p">:</span> <span class="n">naam</span> <span class="n">van</span> <span class="n">het</span> <span class="n">gebruikersbestand</span> <span class="n">met</span> <span class="n">regels</span> <span class="ow">in</span> <span class="n">de</span> <span class="n">vorm</span>
+<a id="__codelineno-17-16" name="__codelineno-17-16" href="#__codelineno-17-16"></a>         <span class="o">//</span> <span class="n">login</span><span class="p">:</span><span class="n">pwd</span><span class="p">:</span><span class="n">uid</span><span class="p">:</span><span class="n">gid</span><span class="p">:</span><span class="nb">id</span><span class="p">:</span><span class="nb">dir</span><span class="p">:</span><span class="n">shell</span>
+<a id="__codelineno-17-17" name="__codelineno-17-17" href="#__codelineno-17-17"></a>         <span class="o">//</span> <span class="n">groupsFileName</span><span class="p">:</span> <span class="n">bestandsnaam</span> <span class="n">van</span> <span class="n">de</span> <span class="n">groepen</span> <span class="n">met</span> <span class="n">regels</span> <span class="ow">in</span> <span class="n">de</span> <span class="n">vorm</span>
+<a id="__codelineno-17-18" name="__codelineno-17-18" href="#__codelineno-17-18"></a>         <span class="o">//</span> <span class="n">naam</span><span class="p">:</span><span class="n">wachtwoord</span><span class="p">:</span><span class="n">nummer</span><span class="p">:</span><span class="n">lid1</span><span class="p">,</span><span class="n">lid2</span><span class="p">,</span><span class="o">..</span>
+<a id="__codelineno-17-19" name="__codelineno-17-19" href="#__codelineno-17-19"></a>         <span class="o">//</span> <span class="n">aliasesFileName</span><span class="p">:</span> <span class="n">bestandsnaam</span> <span class="n">van</span> <span class="n">de</span> <span class="n">aliassen</span> <span class="n">met</span> <span class="n">regels</span> <span class="ow">in</span> <span class="n">de</span> <span class="n">vorm</span>
+<a id="__codelineno-17-20" name="__codelineno-17-20" href="#__codelineno-17-20"></a>         <span class="o">//</span> <span class="n">alias</span><span class="p">:[</span><span class="n">tab</span><span class="p">]</span><span class="n">login</span>
+<a id="__codelineno-17-21" name="__codelineno-17-21" href="#__codelineno-17-21"></a>         <span class="o">//</span> <span class="n">stelt</span> <span class="n">het</span> <span class="n">woordenboek</span> <span class="n">samen</span> <span class="n">usersByLogin</span>
+<a id="__codelineno-17-22" name="__codelineno-17-22" href="#__codelineno-17-22"></a><span class="o">....</span>
+<a id="__codelineno-17-23" name="__codelineno-17-23" href="#__codelineno-17-23"></a>    <span class="p">}</span><span class="o">//</span> <span class="n">constructor</span>
+<a id="__codelineno-17-24" name="__codelineno-17-24" href="#__codelineno-17-24"></a>
+<a id="__codelineno-17-25" name="__codelineno-17-25" href="#__codelineno-17-25"></a>     <span class="o">//</span> <span class="n">gebruikerslijst</span>
+<a id="__codelineno-17-26" name="__codelineno-17-26" href="#__codelineno-17-26"></a>  <span class="n">public</span> <span class="n">Hashtable</span> <span class="n">getUsersByLogin</span><span class="p">(){</span>
+<a id="__codelineno-17-27" name="__codelineno-17-27" href="#__codelineno-17-27"></a>    <span class="k">return</span> <span class="n">usersByLogin</span><span class="p">;</span>
+<a id="__codelineno-17-28" name="__codelineno-17-28" href="#__codelineno-17-28"></a>  <span class="p">}</span>
+<a id="__codelineno-17-29" name="__codelineno-17-29" href="#__codelineno-17-29"></a>
+<a id="__codelineno-17-30" name="__codelineno-17-30" href="#__codelineno-17-30"></a>   <span class="o">//</span> <span class="n">fouten</span>
+<a id="__codelineno-17-31" name="__codelineno-17-31" href="#__codelineno-17-31"></a>  <span class="n">public</span> <span class="n">ArrayList</span> <span class="n">getErreurs</span><span class="p">(){</span>
+<a id="__codelineno-17-32" name="__codelineno-17-32" href="#__codelineno-17-32"></a>    <span class="k">return</span> <span class="n">erreurs</span><span class="p">;</span>
+<a id="__codelineno-17-33" name="__codelineno-17-33" href="#__codelineno-17-33"></a>  <span class="p">}</span>
+</code></pre></div>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>usersByLogin
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">woordenboek (Hashtable) waarvan de sleutels de logins uit <b>het passwd-bestand</b> zijn. De waarde die aan de sleutel is gekoppeld, is een array van strings (String [7]) waarvan de elementen de 7 velden zijn van de regel in <b>het passwd-bestand </b>die bij de login hoort. Sommige velden kunnen leeg zijn als de regel minder dan 7 velden bevat.</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>erreurs
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">lijst met foutmeldingen – leeg als er geen fouten zijn</div></td></tr></table>
+
+<h2 id="72-de-webapplicatie-die">7.2. <span style="color: #4f81bd">De webapplicatie die</span></h2>
+<p>We stellen voor om de volgende webapplicatie (formulierpagina) te bouwen:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000038D0000011543C29878.png" width="455" height="139" style="display:inline-block; margin:4px;width:12.026cm;height:3.665cm;" class="odt-zoomable" data-zoom-src="images/100000000000038D0000011543C29878.png" /></td></tr></table>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>nr.</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>naam</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>type HTML</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>rol</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">1</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">cmbLogins</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">&lt;select ...&gt;...&lt;/select&gt;</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">toont de lijst met alle logins waarover informatie kan worden opgevraagd</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">2</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">btnChercher</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">&lt;input type=&quot;submit&quot; ...&gt;</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">om de zoekopdracht te starten</div></td></tr></table>
+
+<p>Wanneer de gebruiker op de knop [Chercher] (2) drukt, wordt de login van (1) opgevraagd bij een U-object van het type <strong>users</strong>. Als de login bestaat, krijgen we het volgende antwoord (informatiepagina):</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000005020000024B1F4A2322.png" width="641" height="294" style="display:inline-block; margin:4px;width:16.96cm;height:7.766cm;" class="odt-zoomable" data-zoom-src="images/10000000000005020000024B1F4A2322.png" /></td></tr></table>
+
+<p>Zoals de URL van de browser hierboven laat zien, worden de formulierparameters via een GET naar de server verzonden. We kunnen deze geconfigureerde URL dus rechtstreeks aan de browser doorgeven. Dat is wat we hier doen, om een login in te voeren die niet bestaat. We krijgen het volgende antwoord (foutpagina):</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000051200000267F1D1E3FD.png" width="643" height="304" style="display:inline-block; margin:4px;width:17cm;height:8.056cm;" class="odt-zoomable" data-zoom-src="images/100000000000051200000267F1D1E3FD.png" /></td></tr></table>
+
+<h2 id="73-de-architectuur-van-de-applicatie">7.3. <span style="color: #4f81bd">De architectuur van de applicatie</span></h2>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000555000003713CB22692.png" width="643" height="415" style="display:inline-block; margin:4px;width:17cm;height:10.971cm;" class="odt-zoomable" data-zoom-src="images/1000000000000555000003713CB22692.png" /></td></tr></table>
+
+<p>In deze architectuur vinden we de volgende componenten:</p>
+<ul>
+  <li>de weergaven: 
+    <ul>
+      <li><b>logins.jsp</b>, gebruikt om de lijst met aanmeldingen weer te geven (weergave 1)
+      </li>
+      <li><b>infos.jsp, </b>gebruikt om de informatie over een login weer te geven (weergave 2)
+      </li>
+      <li><b>erreurs.jsp, </b>gebruikt om een lijst met fouten weer te geven (weergave 3)
+      </li>
+    </ul>
+  </li>
+  <li>formulieren van het type <b>ActionForm</b> die worden gebruikt door de acties: 
+    <ul>
+      <li><b>formLogins </b>wordt gebruikt om de gegevens van het formulier <b>logins.jsp</b> te verzamelen
+      </li>
+    </ul>
+  </li>
+  <li>de acties:
+    <ul>
+      <li><b>SetupLoginAction, </b>dat de inhoud van formulaire.jsp voorbereidt en vervolgens deze weergave toont
+      </li>
+      <li><b>InfosLoginAction</b>, dat de inhoud van <b>logins.jsp</b> verwerkt zodra deze naar de server is verzonden
+      </li>
+      <li><b>ForwardAction</b>, dat de link [Retour vers le formulaire] van de weergaven <b>infos.jsp </b>en <b>erreurs.jsp </b>verwerkt
+      </li>
+    </ul>
+  </li>
+  <li>de businessklasse `<b>users` die </b>door de acties wordt gebruikt om hun gegevens op te halen
+  </li>
+  <li>het model dat wordt geleverd door de drie platte bestanden <b>`passwd</b>`, <b>`group` </b>en <b>`aliases`</b>
+  </li>
+</ul>
+
+<h2 id="74-de-configuratiebestanden-van-de-webapplicatie">7.4. <span style="color: #4f81bd">De configuratiebestanden van de webapplicatie</span></h2>
+<h3 id="741-het-bestand-serverxml">7.4.1. <span style="color: #4f81bd">Het bestand server.xml</span></h3>
+<p>De context van de applicatie krijgt de naam <strong>/strutsquiest2</strong>. We voegen daarom de volgende regel toe aan het Tomcat-bestand <strong>server.xml</strong>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>    &lt;Context path=&quot;/strutsquiest2&quot; docBase=&quot;...&quot; /&gt;
+</code></pre></div>
+<p>Zodra dit is gebeurd, starten we Tomcat eventueel opnieuw op, zodat de nieuwe context wordt overgenomen. We kunnen de geldigheid ervan controleren door de URL <strong>http://localhost:8080/strutsquiest2</strong> op te vragen.</p>
+<h3 id="742-het-bestand-webxml">7.4.2. <span style="color: #4f81bd">Het bestand web.xml</span></h3>
+<p>Het configuratiebestand <strong>web.xml</strong> van de applicatie ziet er als volgt uit:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="cp">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;</span>
+<a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="cp">&lt;!DOCTYPE web-app PUBLIC &quot;-//Sun Microsystems, Inc.//DTD Web Application 2.2//EN&quot; &quot;http://java.sun.com/j2ee/dtds/web-app_2_2.dtd&quot;&gt;</span>
+<a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a><span class="nt">&lt;web-app&gt;</span>
+<a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a><span class="w">    </span><span class="nt">&lt;servlet&gt;</span>
+<a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a><span class="w">        </span><span class="nt">&lt;servlet-name&gt;</span>strutsquiest2<span class="nt">&lt;/servlet-name&gt;</span>
+<a id="__codelineno-21-6" name="__codelineno-21-6" href="#__codelineno-21-6"></a><span class="w">        </span><span class="nt">&lt;servlet-class&gt;</span>istia.st.struts.quiest.Quiest2ActionServlet<span class="nt">&lt;/servlet-class&gt;</span>
+<a id="__codelineno-21-7" name="__codelineno-21-7" href="#__codelineno-21-7"></a><span class="w">        </span><span class="nt">&lt;init-param&gt;</span>
+<a id="__codelineno-21-8" name="__codelineno-21-8" href="#__codelineno-21-8"></a><span class="w">            </span><span class="nt">&lt;param-name&gt;</span>config<span class="nt">&lt;/param-name&gt;</span>
+<a id="__codelineno-21-9" name="__codelineno-21-9" href="#__codelineno-21-9"></a><span class="w">            </span><span class="nt">&lt;param-value&gt;</span>/WEB-INF/struts-config.xml<span class="nt">&lt;/param-value&gt;</span><span class="w">            </span>
+<a id="__codelineno-21-10" name="__codelineno-21-10" href="#__codelineno-21-10"></a><span class="w">        </span><span class="nt">&lt;/init-param&gt;</span>
+<a id="__codelineno-21-11" name="__codelineno-21-11" href="#__codelineno-21-11"></a><span class="w">        </span><span class="nt">&lt;init-param&gt;</span>
+<a id="__codelineno-21-12" name="__codelineno-21-12" href="#__codelineno-21-12"></a><span class="w">            </span><span class="nt">&lt;param-name&gt;</span>passwdFileName<span class="nt">&lt;/param-name&gt;</span>
+<a id="__codelineno-21-13" name="__codelineno-21-13" href="#__codelineno-21-13"></a><span class="w">            </span><span class="nt">&lt;param-value&gt;</span>data/passwd<span class="nt">&lt;/param-value&gt;</span><span class="w">            </span>
+<a id="__codelineno-21-14" name="__codelineno-21-14" href="#__codelineno-21-14"></a><span class="w">        </span><span class="nt">&lt;/init-param&gt;</span>
+<a id="__codelineno-21-15" name="__codelineno-21-15" href="#__codelineno-21-15"></a><span class="w">        </span><span class="nt">&lt;init-param&gt;</span>
+<a id="__codelineno-21-16" name="__codelineno-21-16" href="#__codelineno-21-16"></a><span class="w">            </span><span class="nt">&lt;param-name&gt;</span>groupFileName<span class="nt">&lt;/param-name&gt;</span>
+<a id="__codelineno-21-17" name="__codelineno-21-17" href="#__codelineno-21-17"></a><span class="w">            </span><span class="nt">&lt;param-value&gt;</span>data/group<span class="nt">&lt;/param-value&gt;</span><span class="w">            </span>
+<a id="__codelineno-21-18" name="__codelineno-21-18" href="#__codelineno-21-18"></a><span class="w">        </span><span class="nt">&lt;/init-param&gt;</span><span class="w">        </span>
+<a id="__codelineno-21-19" name="__codelineno-21-19" href="#__codelineno-21-19"></a><span class="w">    </span><span class="nt">&lt;/servlet&gt;</span>
+<a id="__codelineno-21-20" name="__codelineno-21-20" href="#__codelineno-21-20"></a>
+<a id="__codelineno-21-21" name="__codelineno-21-21" href="#__codelineno-21-21"></a><span class="w">    </span><span class="nt">&lt;servlet-mapping&gt;</span>
+<a id="__codelineno-21-22" name="__codelineno-21-22" href="#__codelineno-21-22"></a><span class="w">        </span><span class="nt">&lt;servlet-name&gt;</span>strutsquiest2<span class="nt">&lt;/servlet-name&gt;</span>
+<a id="__codelineno-21-23" name="__codelineno-21-23" href="#__codelineno-21-23"></a><span class="w">        </span><span class="nt">&lt;url-pattern&gt;</span>*.do<span class="nt">&lt;/url-pattern&gt;</span><span class="w">        </span>
+<a id="__codelineno-21-24" name="__codelineno-21-24" href="#__codelineno-21-24"></a><span class="w">    </span><span class="nt">&lt;/servlet-mapping&gt;</span>
+<a id="__codelineno-21-25" name="__codelineno-21-25" href="#__codelineno-21-25"></a><span class="nt">&lt;/web-app&gt;</span>
+</code></pre></div>
+<p>Dit bestand <strong>web.xml</strong> bevat een nieuwigheid. De Struts-controller is niet langer <strong>org.apache.struts.action.ActionServlet,</strong> maar een afgeleide klasse die we hier <strong>istia.st.struts.quiest.Quiest2ActionServlet</strong> hebben genoemd. Hierdoor kunnen we de twee initialisatieparameters ophalen, namelijk <strong>passwdFileName</strong> (locatie van <strong>het passwd-bestand</strong>) en <strong>groupFileName</strong> (locatie van <strong>het group-bestand</strong>). Het <strong>aliases-bestand</strong> is in deze toepassing overbodig.</p>
+<h3 id="743-het-bestand-struts-configxml">7.4.3. <span style="color: #4f81bd">Het bestand struts-config.xml</span></h3>
+<p>Het bestand <strong>struts-config.xml</strong> ziet er als volgt uit: </p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="cp">&lt;?xml version=&quot;1.0&quot; encoding=&quot;ISO-8859-1&quot; ?&gt;</span>
+<a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>
+<a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a><span class="cp">&lt;!DOCTYPE struts-config PUBLIC</span>
+<a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a><span class="cp">          &quot;-//Apache Software Foundation//DTD Struts Configuration 1.1//EN&quot;</span>
+<a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a><span class="cp">          &quot;http://jakarta.apache.org/struts/dtds/struts-config_1_1.dtd&quot;&gt;</span>
+<a id="__codelineno-22-6" name="__codelineno-22-6" href="#__codelineno-22-6"></a>
+<a id="__codelineno-22-7" name="__codelineno-22-7" href="#__codelineno-22-7"></a><span class="nt">&lt;struts-config&gt;</span>
+<a id="__codelineno-22-8" name="__codelineno-22-8" href="#__codelineno-22-8"></a><span class="w">    </span><span class="nt">&lt;form-beans&gt;</span>
+<a id="__codelineno-22-9" name="__codelineno-22-9" href="#__codelineno-22-9"></a><span class="w">        </span><span class="nt">&lt;form-bean</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;formLogins&quot;</span><span class="w"> </span><span class="na">type=</span><span class="s">&quot;org.apache.struts.action.DynaActionForm&quot;</span><span class="nt">&gt;</span>
+<a id="__codelineno-22-10" name="__codelineno-22-10" href="#__codelineno-22-10"></a><span class="w">            </span><span class="nt">&lt;form-property</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;cmbLogins&quot;</span><span class="w"> </span><span class="na">type=</span><span class="s">&quot;java.lang.String&quot;</span><span class="w"> </span><span class="na">initial=</span><span class="s">&quot;&quot;</span><span class="nt">/&gt;</span>
+<a id="__codelineno-22-11" name="__codelineno-22-11" href="#__codelineno-22-11"></a><span class="w">            </span><span class="nt">&lt;form-property</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;tLogins&quot;</span><span class="w"> </span><span class="na">type=</span><span class="s">&quot;java.lang.String[]&quot;</span><span class="nt">/&gt;</span><span class="w">            </span>
+<a id="__codelineno-22-12" name="__codelineno-22-12" href="#__codelineno-22-12"></a><span class="w">        </span><span class="nt">&lt;/form-bean&gt;</span><span class="w">            </span>
+<a id="__codelineno-22-13" name="__codelineno-22-13" href="#__codelineno-22-13"></a><span class="w">    </span><span class="nt">&lt;/form-beans&gt;</span>
+<a id="__codelineno-22-14" name="__codelineno-22-14" href="#__codelineno-22-14"></a>
+<a id="__codelineno-22-15" name="__codelineno-22-15" href="#__codelineno-22-15"></a><span class="w">    </span><span class="nt">&lt;action-mappings&gt;</span>
+<a id="__codelineno-22-16" name="__codelineno-22-16" href="#__codelineno-22-16"></a>
+<a id="__codelineno-22-17" name="__codelineno-22-17" href="#__codelineno-22-17"></a><span class="w">      </span><span class="nt">&lt;action</span>
+<a id="__codelineno-22-18" name="__codelineno-22-18" href="#__codelineno-22-18"></a><span class="w">          </span><span class="na">path=</span><span class="s">&quot;/init&quot;</span>
+<a id="__codelineno-22-19" name="__codelineno-22-19" href="#__codelineno-22-19"></a><span class="w">            </span><span class="na">name=</span><span class="s">&quot;formLogins&quot;</span>
+<a id="__codelineno-22-20" name="__codelineno-22-20" href="#__codelineno-22-20"></a><span class="w">            </span><span class="na">validate=</span><span class="s">&quot;false&quot;</span><span class="w"> </span>
+<a id="__codelineno-22-21" name="__codelineno-22-21" href="#__codelineno-22-21"></a><span class="w">            </span><span class="na">scope=</span><span class="s">&quot;session&quot;</span>
+<a id="__codelineno-22-22" name="__codelineno-22-22" href="#__codelineno-22-22"></a><span class="w">          </span><span class="na">type=</span><span class="s">&quot;istia.st.struts.quiest.SetupLoginsAction&quot;</span>
+<a id="__codelineno-22-23" name="__codelineno-22-23" href="#__codelineno-22-23"></a><span class="w">      </span><span class="nt">&gt;</span>
+<a id="__codelineno-22-24" name="__codelineno-22-24" href="#__codelineno-22-24"></a><span class="w">            </span><span class="nt">&lt;forward</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;afficherLogins&quot;</span><span class="w"> </span><span class="na">path=</span><span class="s">&quot;/vues/logins.jsp&quot;</span><span class="nt">/&gt;</span>
+<a id="__codelineno-22-25" name="__codelineno-22-25" href="#__codelineno-22-25"></a><span class="w">            </span><span class="nt">&lt;forward</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;afficherErreurs&quot;</span><span class="w"> </span><span class="na">path=</span><span class="s">&quot;/vues/erreurs.jsp&quot;</span><span class="nt">/&gt;</span><span class="w">            </span>
+<a id="__codelineno-22-26" name="__codelineno-22-26" href="#__codelineno-22-26"></a><span class="w">        </span><span class="nt">&lt;/action&gt;</span>
+<a id="__codelineno-22-27" name="__codelineno-22-27" href="#__codelineno-22-27"></a>
+<a id="__codelineno-22-28" name="__codelineno-22-28" href="#__codelineno-22-28"></a><span class="w">      </span><span class="nt">&lt;action</span>
+<a id="__codelineno-22-29" name="__codelineno-22-29" href="#__codelineno-22-29"></a><span class="w">          </span><span class="na">path=</span><span class="s">&quot;/infosLogin&quot;</span>
+<a id="__codelineno-22-30" name="__codelineno-22-30" href="#__codelineno-22-30"></a><span class="w">            </span><span class="na">name=</span><span class="s">&quot;formLogins&quot;</span>
+<a id="__codelineno-22-31" name="__codelineno-22-31" href="#__codelineno-22-31"></a><span class="w">            </span><span class="na">validate=</span><span class="s">&quot;false&quot;</span><span class="w"> </span>
+<a id="__codelineno-22-32" name="__codelineno-22-32" href="#__codelineno-22-32"></a><span class="w">            </span><span class="na">scope=</span><span class="s">&quot;session&quot;</span>
+<a id="__codelineno-22-33" name="__codelineno-22-33" href="#__codelineno-22-33"></a><span class="w">          </span><span class="na">type=</span><span class="s">&quot;istia.st.struts.quiest.InfosLoginAction&quot;</span>
+<a id="__codelineno-22-34" name="__codelineno-22-34" href="#__codelineno-22-34"></a><span class="w">      </span><span class="nt">&gt;</span>
+<a id="__codelineno-22-35" name="__codelineno-22-35" href="#__codelineno-22-35"></a><span class="w">            </span><span class="nt">&lt;forward</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;afficherErreurs&quot;</span><span class="w"> </span><span class="na">path=</span><span class="s">&quot;/vues/erreurs.jsp&quot;</span><span class="nt">/&gt;</span>
+<a id="__codelineno-22-36" name="__codelineno-22-36" href="#__codelineno-22-36"></a><span class="w">            </span><span class="nt">&lt;forward</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;afficherInfos&quot;</span><span class="w"> </span><span class="na">path=</span><span class="s">&quot;/vues/infos.jsp&quot;</span><span class="nt">/&gt;</span><span class="w">            </span>
+<a id="__codelineno-22-37" name="__codelineno-22-37" href="#__codelineno-22-37"></a><span class="w">        </span><span class="nt">&lt;/action&gt;</span>
+<a id="__codelineno-22-38" name="__codelineno-22-38" href="#__codelineno-22-38"></a>
+<a id="__codelineno-22-39" name="__codelineno-22-39" href="#__codelineno-22-39"></a><span class="w">      </span><span class="nt">&lt;action</span>
+<a id="__codelineno-22-40" name="__codelineno-22-40" href="#__codelineno-22-40"></a><span class="w">          </span><span class="na">path=</span><span class="s">&quot;/retourLogins&quot;</span>
+<a id="__codelineno-22-41" name="__codelineno-22-41" href="#__codelineno-22-41"></a><span class="w">            </span><span class="na">parameter=</span><span class="s">&quot;/vues/logins.jsp&quot;</span>
+<a id="__codelineno-22-42" name="__codelineno-22-42" href="#__codelineno-22-42"></a><span class="w">          </span><span class="na">type=</span><span class="s">&quot;org.apache.struts.actions.ForwardAction&quot;</span>
+<a id="__codelineno-22-43" name="__codelineno-22-43" href="#__codelineno-22-43"></a><span class="w">      </span><span class="nt">/&gt;</span>
+<a id="__codelineno-22-44" name="__codelineno-22-44" href="#__codelineno-22-44"></a>
+<a id="__codelineno-22-45" name="__codelineno-22-45" href="#__codelineno-22-45"></a><span class="w">    </span><span class="nt">&lt;/action-mappings&gt;</span>
+<a id="__codelineno-22-46" name="__codelineno-22-46" href="#__codelineno-22-46"></a>
+<a id="__codelineno-22-47" name="__codelineno-22-47" href="#__codelineno-22-47"></a><span class="w">        </span><span class="nt">&lt;message-resources</span><span class="w"> </span>
+<a id="__codelineno-22-48" name="__codelineno-22-48" href="#__codelineno-22-48"></a><span class="w">          </span><span class="na">parameter=</span><span class="s">&quot;istia.st.struts.quiest.ApplicationResources&quot;</span>
+<a id="__codelineno-22-49" name="__codelineno-22-49" href="#__codelineno-22-49"></a><span class="w">    </span><span class="na">null=</span><span class="s">&quot;false&quot;</span>
+<a id="__codelineno-22-50" name="__codelineno-22-50" href="#__codelineno-22-50"></a><span class="w">  </span><span class="nt">/&gt;</span><span class="w">    </span>
+<a id="__codelineno-22-51" name="__codelineno-22-51" href="#__codelineno-22-51"></a>
+<a id="__codelineno-22-52" name="__codelineno-22-52" href="#__codelineno-22-52"></a><span class="nt">&lt;/struts-config&gt;</span>
+</code></pre></div>
+<p>Hierin zijn de drie grote secties te vinden:</p>
+<ul>
+  <li>de declaratie van de <b>formulieren </b>in de sectie &lt;<b>form-beans</b>&gt;
+  </li>
+  <li>de declaratie van de <b>acties </b>in de sectie &lt;<b>action-mappings</b>&gt;
+  </li>
+  <li>de declaratie van <b>het bronnenbestand </b>in &lt;<b>message-ressources</b>&gt;
+  </li>
+</ul>
+
+<h3 id="744-de-formulierobjecten-beans-van-de-applicatie">7.4.4. <span style="color: #4f81bd">De formulierobjecten (beans) van de applicatie</span></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>    <span class="p">&lt;</span><span class="nt">form-beans</span><span class="p">&gt;</span>
+<a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>        <span class="p">&lt;</span><span class="nt">form-bean</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;formLogins&quot;</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;org.apache.struts.action.DynaActionForm&quot;</span><span class="p">&gt;</span>
+<a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a>            <span class="p">&lt;</span><span class="nt">form-property</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;cmbLogins&quot;</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;java.lang.String&quot;</span> <span class="na">initial</span><span class="o">=</span><span class="s">&quot;&quot;</span><span class="p">/&gt;</span>
+<a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a>            <span class="p">&lt;</span><span class="nt">form-property</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;tLogins&quot;</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;java.lang.String[]&quot;</span><span class="p">/&gt;</span>            
+<a id="__codelineno-23-5" name="__codelineno-23-5" href="#__codelineno-23-5"></a>        <span class="p">&lt;/</span><span class="nt">form-bean</span><span class="p">&gt;</span>            
+<a id="__codelineno-23-6" name="__codelineno-23-6" href="#__codelineno-23-6"></a>    <span class="p">&lt;/</span><span class="nt">form-beans</span><span class="p">&gt;</span>    
+</code></pre></div>
+<p>Er is slechts één formulier-bean in onze applicatie, genaamd <strong>formLogins</strong> en van het type afgeleid van <strong>DynaActionForm</strong>. Deze wordt in de volgende situaties gebruikt:</p>
+<ul>
+  <li>om de gegevens te bevatten die nodig zijn voor de weergave van weergave nr. 1
+  </li>
+  <li>het ophalen van de waarden uit het formulier van weergave nr. 1 wanneer de gebruiker het formulier verzendt (submit)
+  </li>
+</ul>
+
+<p>De structuur van de bean <strong>formLogins</strong> is gekoppeld aan het formulier van weergave nr. 1. Laten we deze eens bekijken:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000259000000EC4BEC3770.png" width="301" height="118" style="display:inline-block; margin:4px;width:7.952cm;height:3.122cm;" class="odt-zoomable" data-zoom-src="images/1000000000000259000000EC4BEC3770.png" /></td></tr></table>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>nr.</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>naam</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>type HTML</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>rol</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">1</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">cmbLogins</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">&lt;select ...&gt;...&lt;/select&gt;</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">toont de lijst met alle logins waarover informatie kan worden opgevraagd</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">2</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">btnChercher</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">&lt;input type=&quot;submit&quot; ...&gt;</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">om de zoekopdracht te starten</div></td></tr></table>
+
+<p>We onderscheiden verschillende gevallen:</p>
+<ul>
+  <li>van de client naar de server: het object <b>formLogins </b>wordt gebruikt om de waarden van het bovenstaande formulier HTML te bevatten, dat via de knop [Envoyer] wordt verzonden. Er is dus een veld <b>cmbLogins</b> nodig dat de waarde van het veld HTML, <b>cmbLogins </b>en c.a.d ontvangt, namelijk de door de gebruiker gekozen login.
+  </li>
+  <li>Van de server naar de client wordt het object <b>formLogins </b>gebruikt om de initiële inhoud van weergave nr. 1 te verstrekken. Het veld <b>tLogins</b> ervan zal dienen als inhoud voor lijst 1. Met het veld <b>cmbLogins </b>kan worden bepaald welk element uit lijst 1 moet worden geselecteerd.
+  </li>
+</ul>
+
+<h3 id="745-de-acties-van-de-applicatie">7.4.5. <span style="color: #4f81bd">De acties van de applicatie</span></h3>
+<p>De acties worden uitgevoerd door objecten van het type <strong>Action</strong> of daarvan afgeleide objecten. De configuratie van de acties vindt plaats binnen de tags &lt;<strong>action-mappings</strong>&gt;:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>    &lt;action-mappings&gt;
+<a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a>
+<a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a>      &lt;action
+<a id="__codelineno-24-4" name="__codelineno-24-4" href="#__codelineno-24-4"></a>          path=&quot;/init&quot;
+<a id="__codelineno-24-5" name="__codelineno-24-5" href="#__codelineno-24-5"></a>            name=&quot;formLogins&quot;
+<a id="__codelineno-24-6" name="__codelineno-24-6" href="#__codelineno-24-6"></a>            validate=&quot;false&quot; 
+<a id="__codelineno-24-7" name="__codelineno-24-7" href="#__codelineno-24-7"></a>            scope=&quot;session&quot;
+<a id="__codelineno-24-8" name="__codelineno-24-8" href="#__codelineno-24-8"></a>          type=&quot;istia.st.struts.quiest.SetupLoginsAction&quot;
+<a id="__codelineno-24-9" name="__codelineno-24-9" href="#__codelineno-24-9"></a>      &gt;
+<a id="__codelineno-24-10" name="__codelineno-24-10" href="#__codelineno-24-10"></a>            &lt;forward name=&quot;afficherLogins&quot; path=&quot;/vues/logins.jsp&quot;/&gt;
+<a id="__codelineno-24-11" name="__codelineno-24-11" href="#__codelineno-24-11"></a>            &lt;forward name=&quot;afficherErreurs&quot; path=&quot;/vues/erreurs.jsp&quot;/&gt;            
+<a id="__codelineno-24-12" name="__codelineno-24-12" href="#__codelineno-24-12"></a>        &lt;/action&gt;
+<a id="__codelineno-24-13" name="__codelineno-24-13" href="#__codelineno-24-13"></a>
+<a id="__codelineno-24-14" name="__codelineno-24-14" href="#__codelineno-24-14"></a>      &lt;action
+<a id="__codelineno-24-15" name="__codelineno-24-15" href="#__codelineno-24-15"></a>          path=&quot;/infosLogin&quot;
+<a id="__codelineno-24-16" name="__codelineno-24-16" href="#__codelineno-24-16"></a>            name=&quot;formLogins&quot;
+<a id="__codelineno-24-17" name="__codelineno-24-17" href="#__codelineno-24-17"></a>            validate=&quot;false&quot; 
+<a id="__codelineno-24-18" name="__codelineno-24-18" href="#__codelineno-24-18"></a>            scope=&quot;session&quot;
+<a id="__codelineno-24-19" name="__codelineno-24-19" href="#__codelineno-24-19"></a>          type=&quot;istia.st.struts.quiest.InfosLoginAction&quot;
+<a id="__codelineno-24-20" name="__codelineno-24-20" href="#__codelineno-24-20"></a>      &gt;
+<a id="__codelineno-24-21" name="__codelineno-24-21" href="#__codelineno-24-21"></a>            &lt;forward name=&quot;afficherErreurs&quot; path=&quot;/vues/erreurs.jsp&quot;/&gt;
+<a id="__codelineno-24-22" name="__codelineno-24-22" href="#__codelineno-24-22"></a>            &lt;forward name=&quot;afficherInfos&quot; path=&quot;/vues/infos.jsp&quot;/&gt;            
+<a id="__codelineno-24-23" name="__codelineno-24-23" href="#__codelineno-24-23"></a>        &lt;/action&gt;
+<a id="__codelineno-24-24" name="__codelineno-24-24" href="#__codelineno-24-24"></a>
+<a id="__codelineno-24-25" name="__codelineno-24-25" href="#__codelineno-24-25"></a>      &lt;action
+<a id="__codelineno-24-26" name="__codelineno-24-26" href="#__codelineno-24-26"></a>          path=&quot;/retourLogins&quot;
+<a id="__codelineno-24-27" name="__codelineno-24-27" href="#__codelineno-24-27"></a>            parameter=&quot;/vues/logins.jsp&quot;
+<a id="__codelineno-24-28" name="__codelineno-24-28" href="#__codelineno-24-28"></a>          type=&quot;org.apache.struts.actions.ForwardAction&quot;
+<a id="__codelineno-24-29" name="__codelineno-24-29" href="#__codelineno-24-29"></a>      /&gt;
+<a id="__codelineno-24-30" name="__codelineno-24-30" href="#__codelineno-24-30"></a>
+<a id="__codelineno-24-31" name="__codelineno-24-31" href="#__codelineno-24-31"></a>    &lt;/action-mappings&gt;
+</code></pre></div>
+<p><mark style="background-color: #fff5ce">De actie /init</mark></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>      &lt;action
+<a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a>          path=&quot;/init&quot;
+<a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a>            name=&quot;formLogins&quot;
+<a id="__codelineno-25-4" name="__codelineno-25-4" href="#__codelineno-25-4"></a>            validate=&quot;false&quot; 
+<a id="__codelineno-25-5" name="__codelineno-25-5" href="#__codelineno-25-5"></a>            scope=&quot;session&quot;
+<a id="__codelineno-25-6" name="__codelineno-25-6" href="#__codelineno-25-6"></a>          type=&quot;istia.st.struts.quiest.SetupLoginsAction&quot;
+<a id="__codelineno-25-7" name="__codelineno-25-7" href="#__codelineno-25-7"></a>      &gt;
+<a id="__codelineno-25-8" name="__codelineno-25-8" href="#__codelineno-25-8"></a>            &lt;forward name=&quot;afficherLogins&quot; path=&quot;/vues/logins.jsp&quot;/&gt;
+<a id="__codelineno-25-9" name="__codelineno-25-9" href="#__codelineno-25-9"></a>            &lt;forward name=&quot;afficherErreurs&quot; path=&quot;/vues/erreurs.jsp&quot;/&gt;            
+<a id="__codelineno-25-10" name="__codelineno-25-10" href="#__codelineno-25-10"></a>        &lt;/action&gt;
+</code></pre></div>
+<p>Laten we eens beschrijven hoe de actie <strong>/init</strong> werkt:</p>
+<ul>
+  <li>De actie <b>/init </b>vindt normaal gesproken slechts één keer plaats tijdens de eerste vraag-antwoordcyclus, waarbij de gebruiker de URL<b>-http://localhost:8080/strutsquiest2/init.do</b> opvraagt
+  </li>
+  <li>het object <b>formsLogins </b>wordt aangemaakt of hergebruikt. Het wordt opgehaald (hergebruik) of geplaatst (aanmaak) in de sessie, zoals bepaald door <b>het scope-attribuut</b>.
+  </li>
+  <li>De methode <b>`reset` </b>wordt aangeroepen. Ter herinnering: deze methode doet standaard niets in de klassen `<b>ActionForm` </b>en afgeleide klassen. Ze wordt aangeroepen vlak voordat de gegevens van het verzoek van de klant worden gekopieerd naar het object `<b>ActionForm` </b>en dient om het object op te schonen vóór deze kopieeractie. Wat is hier het verzoek van de klant? De actie <b>/init </b>wordt geactiveerd wanneer de opgevraagde URL<b> http://localhost:8080/strutsquiest2/init.do</b> is. Dit URL-object kan worden aangeroepen door een GET of een POST. Het volstaat om in dit verzoek parameters op te nemen met de veldnamen van <b>formLogins</b>, zodat deze worden geïnitialiseerd zoals in het volgende voorbeeld wordt getoond:
+  </li>
+</ul>
+
+<p><img src="images/100000000000018D000000DD4795D34A.png" width="397" height="221" style="width:10.502cm;height:5.847cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000018D000000DD4795D34A.png" /></p>
+<ul>
+  <li>de aanvraag bevat de parameter <b>cmbLogins </b>(<i>afterpak</i>). De Struts-controller heeft dus de waarde van deze parameter overgenomen in het veld <b>cmbLogins </b>van <b>formLogins</b>. Vervolgens werd de actie <b>SetupLoginsAction </b>uitgevoerd, wat resulteerde in de weergave van de weergave <b>logins.jsp</b>. Deze weergave bevat een formulier waarvan bepaalde velden hun waarde ontvangen uit <b>formLogins</b>. Zo heeft het <b>select</b>-veld HTML<b>, </b>genaamd <b>cmbLogins, </b>zijn waarde ontvangen van het veld <b>cmbLogins </b>(<i>=afterpak</i>) uit <b>formLogins</b>. Daarom verschijnt de lijst met logins met de login <i>afterpak</i> als eerste.
+  </li>
+  <li>We zouden voor de grap ook een parameter <b>tLogins </b>op de volgende manier kunnen doorgeven: 
+  </li>
+</ul>
+
+<div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>http://localhost:8080/strutsquiest2/init.do?cmbLogins=afterpak&amp;tLogins=login1&amp;tLogins=login2
+</code></pre></div>
+<p>Dit zou tot gevolg hebben dat het veld <strong>tLogins</strong> wordt geïnitialiseerd vanuit <strong>formLogins</strong> met een array {&quot;login1&quot;,&quot;login2&quot;}. We zullen echter verderop zien dat de actie <strong>SetupLoginsAction</strong> een waarde toekent aan het veld <strong>tLogins</strong> en de aldus gecreëerde array vervangt door een nieuwe array. Het is deze laatste die dus verschijnt in de weergave <strong>logins.jsp</strong>.</p>
+<ul>
+  <li>De voorgaande bespreking, hoewel enigszins complex, laat in ieder geval zien dat we er niet vanuit kunnen gaan dat de actie <b>/init </b>wordt geactiveerd zonder parameters afkomstig van de client. Het kan daarom nuttig zijn om de methode <b>reset</b> te gebruiken om <b>formLogins</b> te wissen. In dat geval zouden we de klasse <b>DynaActionForm</b> moeten afleiden. Dat hebben we hier niet gedaan.
+    <ul>
+      <li>Zodra de methode <b>reset </b>van <b>formLogins </b>is aangeroepen, kopieert de controller de gegevens uit het verzoek van de client naar de velden met dezelfde naam in <b>formLogins</b>. Normaal gesproken wordt de actie <b>/init </b>aangeroepen zonder parameters van de client, maar we hebben eerder laten zien dat niets de client belet om de actie <b>/init </b>met willekeurige parameters aan te roepen. Aan het einde van deze fase kunnen de velden <b>cmbLogins </b>en <b>tLogins </b>dus heel goed een waarde hebben. We hebben gezien dat het veld <b>cmbLogins </b>deze waarde zou behouden, maar het veld <b>tLogins</b> niet. 
+      </li>
+      <li>De controller kijkt vervolgens naar het attribuut <b>`validate` </b>van de actie. Hier heeft het de waarde &quot;false&quot;. De methode <b>`validate` </b>van <b>formLogins </b>wordt niet aangeroepen. We zullen deze dus niet schrijven.
+      </li>
+      <li>Het object <b>SetupLoginsAction </b>wordt aangemaakt of, indien het al bestond, hergebruikt, waarna de methode <b>`execute` </b>wordt aangeroepen. De enige functie ervan is het toekennen van een waarde aan het veld <b>tLogins </b>van <b>formLogins</b>. Deze waarde is de lijst met inloggegevens, een lijst die wordt opgevraagd bij de businessklasse `<b>users`</b>. Deze bewerking kan mislukken. Daarom kan de actie <b>/init </b>worden gevolgd door twee weergaven:
+        <ul>
+          <li>de weergave <b>erreurs.jsp </b>als de klasse <b>‘users’ </b>de lijst met inloggegevens niet heeft kunnen leveren
+          </li>
+          <li>de weergave <b>logins.jsp </b>in het andere geval
+          </li>
+        </ul>
+      </li>
+      <li>de controller zal een van deze twee weergaven weergeven
+      </li>
+      <li>de vraag-antwoordcyclus van de actie <b>/init </b>is voltooid.
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<p><mark style="background-color: #fff5ce">De actie /infosLogin</mark></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a>      &lt;action
+<a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a>          path=&quot;/infosLogin&quot;
+<a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a>            name=&quot;formLogins&quot;
+<a id="__codelineno-27-4" name="__codelineno-27-4" href="#__codelineno-27-4"></a>            validate=&quot;false&quot; 
+<a id="__codelineno-27-5" name="__codelineno-27-5" href="#__codelineno-27-5"></a>            scope=&quot;session&quot;
+<a id="__codelineno-27-6" name="__codelineno-27-6" href="#__codelineno-27-6"></a>          type=&quot;istia.st.struts.quiest.InfosLoginAction&quot;
+<a id="__codelineno-27-7" name="__codelineno-27-7" href="#__codelineno-27-7"></a>      &gt;
+<a id="__codelineno-27-8" name="__codelineno-27-8" href="#__codelineno-27-8"></a>            &lt;forward name=&quot;afficherErreurs&quot; path=&quot;/vues/erreurs.jsp&quot;/&gt;
+<a id="__codelineno-27-9" name="__codelineno-27-9" href="#__codelineno-27-9"></a>            &lt;forward name=&quot;afficherInfos&quot; path=&quot;/vues/infos.jsp&quot;/&gt;            
+<a id="__codelineno-27-10" name="__codelineno-27-10" href="#__codelineno-27-10"></a>        &lt;/action&gt;
+</code></pre></div>
+<p>Laten we de werking van de actie <strong>/ infosLogin</strong> beschrijven:</p>
+<ul>
+  <li>de actie <b>/infosLogin </b>vindt normaal gesproken plaats wanneer de gebruiker op de knop [Chercher] in de weergave <b>logins.jsp</b> klikt. Er wordt dan een verzoek naar de server gestuurd, vastgelegd door de tag HTML &lt;<b>form&gt; </b>van de weergave:
+  </li>
+</ul>
+
+<div class="highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a>&lt;html:form name=&quot;formLogins&quot; method=&quot;get&quot; action=&quot;/infosLogin&quot; type=&quot;org.apache.struts.action.DynaActionForm&quot;&gt;
+</code></pre></div>
+<ul>
+  <li>We zien dat het verzoek via de <b>GET-methode</b> naar de server wordt verzonden. De gebruiker kan het dus handmatig invoeren:
+  </li>
+</ul>
+
+<p><img src="images/100000000000028F0000013C58EFA133.png" width="655" height="316" style="width:17.328cm;height:8.359cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000028F0000013C58EFA133.png" /></p>
+<ul>
+  <li>Het object <b>formsLogins </b>wordt aangemaakt of hergebruikt. Het wordt opgehaald (hergebruik) of geplaatst (aanmaak) in de sessie, zoals bepaald door <b>het scope-attribuut</b>.
+  </li>
+  <li>De methode `<b>reset` </b>ervan wordt aangeroepen vlak voordat de gegevens van het verzoek van de client worden gekopieerd naar het object `<b>ActionForm`</b>. Deze heeft normaal gesproken de vorm<b> http://localhost:8080/strutsquiest2/infosLogin.do?cmbLogins=xx, </b>waarbij <b>xx </b>een login is die uit de lijst met logins is gekozen. Maar het kan ook van alles zijn als de gebruiker de vorige URL heeft gebruikt en daarbij willekeurige parameters heeft doorgegeven. Laten we de volgende reeks pagina’s eens bekijken:
+  </li>
+</ul>
+
+<p><img src="images/10000000000002EC0000013CC48BE02D.png" width="680" height="287" style="width:17.988cm;height:7.597cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000002EC0000013CC48BE02D.png" /></p>
+<ul>
+  <li>de actie <b>/infosLogin </b>is aangeroepen met de parameterreeks <b>cmbLogins=xx&amp;tLogins=login1&amp;tLogins=login2</b>. De velden <b>cmbLogins </b>en <b>tLogins </b>van <b>formLogins </b>krijgen dus respectievelijk de waarden &quot;xx&quot; en {&quot;login1&quot;,&quot;login2&quot;}. De actie <b>/infosLogin </b>vraagt aan de businessklasse <b>users</b> om de informatie die bij de login &quot;xx&quot; hoort. De klasse <b>users </b>antwoordt dat deze login niet bestaat. Vandaar de hierboven weergegeven weergave. Laten we nu de bovenstaande link [Retour au formulaire] gebruiken:
+  </li>
+</ul>
+
+<p><img src="images/100000000000019F000000EB63515C3C.png" width="415" height="235" style="width:10.978cm;height:6.218cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000019F000000EB63515C3C.png" /></p>
+<ul>
+  <li>Het is de actie <b>/retourLogins </b>die wordt geactiveerd door de link [Retour au formulaire]. Deze actie geeft alleen de weergave <b>logins.jsp</b> weer, zonder tussenstappen. We herinneren ons dat het veld <b>tLogins </b>dient om de lijst met logins van de weergave <b>logins.jsp</b> te vullen. Aangezien de gebruiker deze waarde heeft gewijzigd in {&quot;login1&quot;,&quot;login2&quot;}, verschijnen nu deze twee logins in de lijst. We kunnen niet genoeg benadrukken hoe absoluut noodzakelijk het is om bij de werking van een applicatie rekening te houden met willekeurige parameters die door een gebruiker of een programma worden ingesteld. De oplossing voor het hier beschreven probleem zou zijn dat de koppeling [Retour au formulaire] verwijst naar de actie <b>/init</b>. Zo zouden we er zeker van zijn dat we de juiste lijst met logins krijgen.
+  </li>
+  <li>Laten we terugkeren naar een normale aanvraag voor de actie <b>/infosLogin</b>, bijvoorbeeld: 
+  </li>
+</ul>
+
+<p><strong>http://localhost:8080/strutsquiest2/infosLogin.do?cmbLogins=afterpak</strong></p>
+<ul>
+  <li>De Struts-controller zal een waarde toekennen aan het veld <b>cmbLogins </b>van het object <b>ActionForm</b>. Het veld <b>tLogins </b>krijgt daarentegen geen waarde toegewezen (er is geen overeenkomstig veld in de verzonden aanvraag). Deze werking bevalt ons. We hoeven dus geen aangepaste <b>reset</b>-methode te schrijven voor <b>formLogins</b>.
+    <ul>
+      <li>Zodra de <b>reset-methode </b>van <b>formLogins </b>is aangeroepen, kopieert de controller de gegevens uit het verzoek van de klant naar de velden met dezelfde naam in <b>formLogins</b>. Het veld <b>cmbLogins </b>krijgt een waarde toegewezen, namelijk de door de gebruiker gekozen login (<i>afterpak</i>).
+      </li>
+      <li>Vervolgens controleert de controller het attribuut <b>`validate` </b>van de actie. Hier heeft dit de waarde &quot;false&quot;. De methode <b>`validate` </b>van <b>formLogins </b>wordt niet aangeroepen.
+      </li>
+      <li>Het object <b>InfosLoginAction </b>wordt aangemaakt of hergebruikt als het al bestond, en de methode <b>`execute`</b> ervan wordt gestart. Zijn taak is het ophalen van de informatie die bij de login <b>cmbLogins</b> hoort. Deze informatie wordt opgevraagd bij de businessklasse `<b>users</b>`. Deze bewerking kan mislukken (bijvoorbeeld omdat de login niet bestaat). Daarom kan de actie <b>/infosLogin </b>worden gevolgd door twee weergaven:
+        <ul>
+          <li>de weergave <b>erreurs.jsp </b>als de klasse <b>‘users’ </b>de gevraagde informatie niet heeft kunnen leveren
+          </li>
+          <li>de weergave <b>infos.jsp </b>in het andere geval
+          </li>
+        </ul>
+      </li>
+      <li>de controller zal een van deze twee weergaven weergeven
+      </li>
+      <li>de vraag-antwoordcyclus van de actie <b>/infosLogin </b>is voltooid.
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<p><mark style="background-color: #fff5ce">De actie /retourLogins</mark></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a>      &lt;action
+<a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a>          path=&quot;/retourLogins&quot;
+<a id="__codelineno-29-3" name="__codelineno-29-3" href="#__codelineno-29-3"></a>            parameter=&quot;/vues/logins.jsp&quot;
+<a id="__codelineno-29-4" name="__codelineno-29-4" href="#__codelineno-29-4"></a>          type=&quot;org.apache.struts.actions.ForwardAction&quot;
+<a id="__codelineno-29-5" name="__codelineno-29-5" href="#__codelineno-29-5"></a>      /&gt;
+</code></pre></div>
+<ul>
+  <li>De actie <b>/retourLogins </b>wordt geactiveerd door op de link [Retour au formulaire] te klikken in de weergaven <b>erreurs.jsp </b>en <b>infos.jsp</b>.
+  </li>
+  <li>Hier is er geen formulier gekoppeld aan de actie. We gaan dus direct over tot de uitvoering van de methode <b>`execute` </b>van een object `<b>ForwardAction`, </b>dat een object `<b>ActionForward` </b>zal retourneren dat verwijst naar de weergave `<b>/vues/logins.jsp</b>`.
+  </li>
+</ul>
+
+<h3 id="746-het-berichtenbestand-van-de-applicatie">7.4.6. <span style="color: #4f81bd">Het berichtenbestand van de applicatie</span></h3>
+<p>Het derde gedeelte van het bestand <strong>struts-config.xml</strong> is het berichtenbestand:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a>        &lt;message-resources 
+<a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a>      parameter=&quot;istia.st.struts.quiest.ApplicationResources&quot;
+<a id="__codelineno-30-3" name="__codelineno-30-3" href="#__codelineno-30-3"></a>    null=&quot;false&quot;
+<a id="__codelineno-30-4" name="__codelineno-30-4" href="#__codelineno-30-4"></a>  /&gt;        
+</code></pre></div>
+<p>Het bestand <strong>ApplicationResources.properties</strong> bevindt zich in <strong>WEB-INF/classes/istia/st/struts/quiest</strong>. De inhoud ervan is als volgt:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a>errors.header=&lt;ul&gt;
+<a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a>errors.footer=&lt;/ul&gt;
+<a id="__codelineno-31-3" name="__codelineno-31-3" href="#__codelineno-31-3"></a>parametreManquant=&lt;li&gt;Le paramètre [{0}] n&#39;a pas été initialisé&lt;/li&gt;
+<a id="__codelineno-31-4" name="__codelineno-31-4" href="#__codelineno-31-4"></a>usersException=&lt;li&gt;Erreur d&#39;initialisation de l&#39;application : {0}&lt;/li&gt;
+<a id="__codelineno-31-5" name="__codelineno-31-5" href="#__codelineno-31-5"></a>loginInconnu=&lt;li&gt;Le login [{0}] n&#39;existe pas&lt;/li&gt;
+</code></pre></div>
+<h2 id="75-de-code-van-de-weergaven">7.5. <span style="color: #4f81bd">De code van de weergaven</span></h2>
+<p>De lezer wordt verzocht de les over het beheer van formulieren nog eens door te nemen als hij de code van de hieronder weergegeven weergaven niet begrijpt.</p>
+<h3 id="751-de-weergave-loginsjsp">7.5.1. <span style="color: #4f81bd">De weergave logins.jsp</span></h3>
+<p>Ter herinnering: deze weergave wordt in twee gevallen weergegeven:</p>
+<ul>
+  <li>bij het aanroepen van de actie <b>/init </b>tijdens de eerste vraag-antwoordcyclus
+  </li>
+  <li>bij het aanroepen van de actie <b>/retourLogins </b>tijdens de volgende cycli
+  </li>
+</ul>
+
+<p>De code van de weergave <strong>logins.jsp</strong> is als volgt:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a><span class="err">&lt;</span>%@ taglib uri=&quot;/WEB-INF/struts-html.tld&quot; prefix=&quot;html&quot; %&gt;
+<a id="__codelineno-32-2" name="__codelineno-32-2" href="#__codelineno-32-2"></a>
+<a id="__codelineno-32-3" name="__codelineno-32-3" href="#__codelineno-32-3"></a><span class="p">&lt;</span><span class="nt">html</span><span class="p">&gt;</span>
+<a id="__codelineno-32-4" name="__codelineno-32-4" href="#__codelineno-32-4"></a>    <span class="p">&lt;</span><span class="nt">head</span><span class="p">&gt;</span>
+<a id="__codelineno-32-5" name="__codelineno-32-5" href="#__codelineno-32-5"></a>      <span class="p">&lt;</span><span class="nt">title</span><span class="p">&gt;</span>Quiest - formulaire<span class="p">&lt;/</span><span class="nt">title</span><span class="p">&gt;</span>
+<a id="__codelineno-32-6" name="__codelineno-32-6" href="#__codelineno-32-6"></a>  <span class="p">&lt;/</span><span class="nt">head</span><span class="p">&gt;</span>
+<a id="__codelineno-32-7" name="__codelineno-32-7" href="#__codelineno-32-7"></a>  <span class="p">&lt;</span><span class="nt">body</span> <span class="na">background</span><span class="o">=</span><span class="s">&quot;&lt;html:rewrite page=&quot;</span><span class="err">/</span><span class="na">images</span><span class="err">/</span><span class="na">standard</span><span class="err">.</span><span class="na">jpg</span><span class="err">&quot;</span><span class="p">/&gt;</span>&quot;&gt;
+<a id="__codelineno-32-8" name="__codelineno-32-8" href="#__codelineno-32-8"></a>      <span class="p">&lt;</span><span class="nt">center</span><span class="p">&gt;</span>
+<a id="__codelineno-32-9" name="__codelineno-32-9" href="#__codelineno-32-9"></a>        <span class="p">&lt;</span><span class="nt">h2</span><span class="p">&gt;</span>Application QuiEst<span class="p">&lt;/</span><span class="nt">h2</span><span class="p">&gt;</span>
+<a id="__codelineno-32-10" name="__codelineno-32-10" href="#__codelineno-32-10"></a>      <span class="p">&lt;</span><span class="nt">hr</span><span class="p">&gt;</span>
+<a id="__codelineno-32-11" name="__codelineno-32-11" href="#__codelineno-32-11"></a>      <span class="p">&lt;</span><span class="nt">html:form</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;formLogins&quot;</span> <span class="na">method</span><span class="o">=</span><span class="s">&quot;get&quot;</span> <span class="na">action</span><span class="o">=</span><span class="s">&quot;/infosLogin&quot;</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;org.apache.struts.action.DynaActionForm&quot;</span><span class="p">&gt;</span>
+<a id="__codelineno-32-12" name="__codelineno-32-12" href="#__codelineno-32-12"></a>          <span class="p">&lt;</span><span class="nt">table</span><span class="p">&gt;</span>
+<a id="__codelineno-32-13" name="__codelineno-32-13" href="#__codelineno-32-13"></a>            <span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;</span>
+<a id="__codelineno-32-14" name="__codelineno-32-14" href="#__codelineno-32-14"></a>              <span class="p">&lt;</span><span class="nt">td</span><span class="p">&gt;</span>Login cherché<span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+<a id="__codelineno-32-15" name="__codelineno-32-15" href="#__codelineno-32-15"></a>            <span class="p">&lt;</span><span class="nt">td</span><span class="p">&gt;</span>
+<a id="__codelineno-32-16" name="__codelineno-32-16" href="#__codelineno-32-16"></a>                <span class="p">&lt;</span><span class="nt">html:select</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;formLogins&quot;</span> <span class="na">property</span><span class="o">=</span><span class="s">&quot;cmbLogins&quot;</span><span class="p">&gt;</span>
+<a id="__codelineno-32-17" name="__codelineno-32-17" href="#__codelineno-32-17"></a>                      <span class="p">&lt;</span><span class="nt">html:options</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;formLogins&quot;</span> <span class="na">property</span><span class="o">=</span><span class="s">&quot;tLogins&quot;</span><span class="p">/&gt;</span>
+<a id="__codelineno-32-18" name="__codelineno-32-18" href="#__codelineno-32-18"></a>                  <span class="p">&lt;/</span><span class="nt">html:select</span><span class="p">&gt;</span>
+<a id="__codelineno-32-19" name="__codelineno-32-19" href="#__codelineno-32-19"></a>            <span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+<a id="__codelineno-32-20" name="__codelineno-32-20" href="#__codelineno-32-20"></a>            <span class="p">&lt;</span><span class="nt">td</span><span class="p">&gt;</span>
+<a id="__codelineno-32-21" name="__codelineno-32-21" href="#__codelineno-32-21"></a>                <span class="p">&lt;</span><span class="nt">html:submit</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;Chercher&quot;</span><span class="p">/&gt;</span>
+<a id="__codelineno-32-22" name="__codelineno-32-22" href="#__codelineno-32-22"></a>            <span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+<a id="__codelineno-32-23" name="__codelineno-32-23" href="#__codelineno-32-23"></a>          <span class="p">&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+<a id="__codelineno-32-24" name="__codelineno-32-24" href="#__codelineno-32-24"></a>        <span class="p">&lt;/</span><span class="nt">table</span><span class="p">&gt;</span>
+<a id="__codelineno-32-25" name="__codelineno-32-25" href="#__codelineno-32-25"></a>      <span class="p">&lt;/</span><span class="nt">html:form</span><span class="p">&gt;</span>
+<a id="__codelineno-32-26" name="__codelineno-32-26" href="#__codelineno-32-26"></a>    <span class="p">&lt;/</span><span class="nt">center</span><span class="p">&gt;</span>
+<a id="__codelineno-32-27" name="__codelineno-32-27" href="#__codelineno-32-27"></a>  <span class="p">&lt;/</span><span class="nt">body</span><span class="p">&gt;</span>
+<a id="__codelineno-32-28" name="__codelineno-32-28" href="#__codelineno-32-28"></a><span class="p">&lt;/</span><span class="nt">html</span><span class="p">&gt;</span>
+</code></pre></div>
+<h3 id="752-het-scherm-infosjsp">7.5.2. <span style="color: #4f81bd">Het scherm infos.jsp</span></h3>
+<p>Dit scherm wordt weergegeven na een succesvolle aanroep van de actie <strong>/infosLogin</strong>. De code ervan is als volgt:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a><span class="err">&lt;</span>%@ taglib uri=&quot;/WEB-INF/struts-html.tld&quot; prefix=&quot;html&quot; %&gt;
+<a id="__codelineno-33-2" name="__codelineno-33-2" href="#__codelineno-33-2"></a><span class="err">&lt;</span>%@ taglib uri=&quot;/WEB-INF/struts-bean.tld&quot; prefix=&quot;bean&quot; %&gt;
+<a id="__codelineno-33-3" name="__codelineno-33-3" href="#__codelineno-33-3"></a>
+<a id="__codelineno-33-4" name="__codelineno-33-4" href="#__codelineno-33-4"></a><span class="p">&lt;</span><span class="nt">html</span><span class="p">&gt;</span>
+<a id="__codelineno-33-5" name="__codelineno-33-5" href="#__codelineno-33-5"></a>    <span class="p">&lt;</span><span class="nt">head</span><span class="p">&gt;</span>
+<a id="__codelineno-33-6" name="__codelineno-33-6" href="#__codelineno-33-6"></a>      <span class="p">&lt;</span><span class="nt">title</span><span class="p">&gt;&lt;</span><span class="nt">bean:write</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;infosLoginBean&quot;</span> <span class="na">scope</span><span class="o">=</span><span class="s">&quot;request&quot;</span> <span class="na">property</span><span class="o">=</span><span class="s">&quot;titre&quot;</span><span class="p">/&gt;&lt;/</span><span class="nt">title</span><span class="p">&gt;</span>
+<a id="__codelineno-33-7" name="__codelineno-33-7" href="#__codelineno-33-7"></a>  <span class="p">&lt;/</span><span class="nt">head</span><span class="p">&gt;</span>
+<a id="__codelineno-33-8" name="__codelineno-33-8" href="#__codelineno-33-8"></a>  <span class="p">&lt;</span><span class="nt">body</span> <span class="na">background</span><span class="o">=</span><span class="s">&quot;&lt;html:rewrite page=&quot;</span><span class="err">/</span><span class="na">images</span><span class="err">/</span><span class="na">standard</span><span class="err">.</span><span class="na">jpg</span><span class="err">&quot;</span><span class="p">/&gt;</span>&quot;&gt;
+<a id="__codelineno-33-9" name="__codelineno-33-9" href="#__codelineno-33-9"></a>      <span class="p">&lt;</span><span class="nt">h2</span><span class="p">&gt;&lt;</span><span class="nt">bean:write</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;infosLoginBean&quot;</span> <span class="na">scope</span><span class="o">=</span><span class="s">&quot;request&quot;</span> <span class="na">property</span><span class="o">=</span><span class="s">&quot;titre&quot;</span><span class="p">/&gt;&lt;/</span><span class="nt">h2</span><span class="p">&gt;</span>
+<a id="__codelineno-33-10" name="__codelineno-33-10" href="#__codelineno-33-10"></a>    <span class="p">&lt;</span><span class="nt">hr</span><span class="p">&gt;</span>
+<a id="__codelineno-33-11" name="__codelineno-33-11" href="#__codelineno-33-11"></a>    <span class="p">&lt;</span><span class="nt">table</span> <span class="na">border</span><span class="o">=</span><span class="s">&quot;1&quot;</span><span class="p">&gt;</span>
+<a id="__codelineno-33-12" name="__codelineno-33-12" href="#__codelineno-33-12"></a>            <span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;</span>
+<a id="__codelineno-33-13" name="__codelineno-33-13" href="#__codelineno-33-13"></a>                <span class="p">&lt;</span><span class="nt">th</span><span class="p">&gt;</span>login<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;&lt;</span><span class="nt">th</span><span class="p">&gt;</span>pwd<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;&lt;</span><span class="nt">th</span><span class="p">&gt;</span>uid<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;&lt;</span><span class="nt">th</span><span class="p">&gt;</span>gid<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;&lt;</span><span class="nt">th</span><span class="p">&gt;</span>id<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;&lt;</span><span class="nt">th</span><span class="p">&gt;</span>dir<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;&lt;</span><span class="nt">th</span><span class="p">&gt;</span>shell<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+<a id="__codelineno-33-14" name="__codelineno-33-14" href="#__codelineno-33-14"></a>            <span class="p">&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+<a id="__codelineno-33-15" name="__codelineno-33-15" href="#__codelineno-33-15"></a>            <span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;</span>
+<a id="__codelineno-33-16" name="__codelineno-33-16" href="#__codelineno-33-16"></a>                <span class="p">&lt;</span><span class="nt">td</span><span class="p">&gt;&lt;</span><span class="nt">bean:write</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;infosLoginBean&quot;</span> <span class="na">scope</span><span class="o">=</span><span class="s">&quot;request&quot;</span> <span class="na">property</span><span class="o">=</span><span class="s">&quot;infosLogin[0]&quot;</span><span class="p">/&gt;&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+<a id="__codelineno-33-17" name="__codelineno-33-17" href="#__codelineno-33-17"></a>                <span class="p">&lt;</span><span class="nt">td</span><span class="p">&gt;&lt;</span><span class="nt">bean:write</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;infosLoginBean&quot;</span> <span class="na">scope</span><span class="o">=</span><span class="s">&quot;request&quot;</span> <span class="na">property</span><span class="o">=</span><span class="s">&quot;infosLogin[1]&quot;</span><span class="p">/&gt;&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+<a id="__codelineno-33-18" name="__codelineno-33-18" href="#__codelineno-33-18"></a>                <span class="p">&lt;</span><span class="nt">td</span><span class="p">&gt;&lt;</span><span class="nt">bean:write</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;infosLoginBean&quot;</span> <span class="na">scope</span><span class="o">=</span><span class="s">&quot;request&quot;</span> <span class="na">property</span><span class="o">=</span><span class="s">&quot;infosLogin[2]&quot;</span><span class="p">/&gt;&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+<a id="__codelineno-33-19" name="__codelineno-33-19" href="#__codelineno-33-19"></a>                <span class="p">&lt;</span><span class="nt">td</span><span class="p">&gt;&lt;</span><span class="nt">bean:write</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;infosLoginBean&quot;</span> <span class="na">scope</span><span class="o">=</span><span class="s">&quot;request&quot;</span> <span class="na">property</span><span class="o">=</span><span class="s">&quot;infosLogin[3]&quot;</span><span class="p">/&gt;&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+<a id="__codelineno-33-20" name="__codelineno-33-20" href="#__codelineno-33-20"></a>                <span class="p">&lt;</span><span class="nt">td</span><span class="p">&gt;&lt;</span><span class="nt">bean:write</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;infosLoginBean&quot;</span> <span class="na">scope</span><span class="o">=</span><span class="s">&quot;request&quot;</span> <span class="na">property</span><span class="o">=</span><span class="s">&quot;infosLogin[4]&quot;</span><span class="p">/&gt;&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+<a id="__codelineno-33-21" name="__codelineno-33-21" href="#__codelineno-33-21"></a>                <span class="p">&lt;</span><span class="nt">td</span><span class="p">&gt;&lt;</span><span class="nt">bean:write</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;infosLoginBean&quot;</span> <span class="na">scope</span><span class="o">=</span><span class="s">&quot;request&quot;</span> <span class="na">property</span><span class="o">=</span><span class="s">&quot;infosLogin[5]&quot;</span><span class="p">/&gt;&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+<a id="__codelineno-33-22" name="__codelineno-33-22" href="#__codelineno-33-22"></a>                <span class="p">&lt;</span><span class="nt">td</span><span class="p">&gt;&lt;</span><span class="nt">bean:write</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;infosLoginBean&quot;</span> <span class="na">scope</span><span class="o">=</span><span class="s">&quot;request&quot;</span> <span class="na">property</span><span class="o">=</span><span class="s">&quot;infosLogin[6]&quot;</span><span class="p">/&gt;&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>            
+<a id="__codelineno-33-23" name="__codelineno-33-23" href="#__codelineno-33-23"></a>            <span class="p">&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>                                                                                                                                                                                                                
+<a id="__codelineno-33-24" name="__codelineno-33-24" href="#__codelineno-33-24"></a>    <span class="p">&lt;/</span><span class="nt">table</span><span class="p">&gt;</span>                                      
+<a id="__codelineno-33-25" name="__codelineno-33-25" href="#__codelineno-33-25"></a>    <span class="p">&lt;</span><span class="nt">br</span><span class="p">&gt;</span>
+<a id="__codelineno-33-26" name="__codelineno-33-26" href="#__codelineno-33-26"></a>    <span class="p">&lt;</span><span class="nt">html:link</span> <span class="na">page</span><span class="o">=</span><span class="s">&quot;/retourLogins.do&quot;</span><span class="p">&gt;</span>
+<a id="__codelineno-33-27" name="__codelineno-33-27" href="#__codelineno-33-27"></a>            Retour au formulaire
+<a id="__codelineno-33-28" name="__codelineno-33-28" href="#__codelineno-33-28"></a>        <span class="p">&lt;/</span><span class="nt">html:link</span><span class="p">&gt;</span>        
+<a id="__codelineno-33-29" name="__codelineno-33-29" href="#__codelineno-33-29"></a>  <span class="p">&lt;/</span><span class="nt">body</span><span class="p">&gt;</span>
+<a id="__codelineno-33-30" name="__codelineno-33-30" href="#__codelineno-33-30"></a><span class="p">&lt;/</span><span class="nt">html</span><span class="p">&gt;</span>
+</code></pre></div>
+<p>Deze weergave maakt gebruik van een object met de naam <strong>infosLoginBean</strong>, dat via de actie <strong>/infosLogin</strong> in de query is geplaatst. Dit object heeft twee velden:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a>String titre;                        // te tonen titel in de weergave
+<a id="__codelineno-34-2" name="__codelineno-34-2" href="#__codelineno-34-2"></a>String[] infosLogin;        // tabel met informatie die in de weergave moet worden getoond
+</code></pre></div>
+<p>We zullen deze klasse nader toelichten wanneer we de code van de klasse <strong>InfosLoginAction</strong> bespreken.</p>
+<h3 id="753-de-weergave-erreursjsp">7.5.3. <span style="color: #4f81bd">De weergave erreurs.jsp</span></h3>
+<p>Deze weergave wordt getoond wanneer de acties <strong>/init</strong> of <strong>/infosLogin</strong> met een fout eindigen. De code ervan is als volgt:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a><span class="err">&lt;</span>%@ taglib uri=&quot;/WEB-INF/struts-html.tld&quot; prefix=&quot;html&quot; %&gt;
+<a id="__codelineno-35-2" name="__codelineno-35-2" href="#__codelineno-35-2"></a>
+<a id="__codelineno-35-3" name="__codelineno-35-3" href="#__codelineno-35-3"></a><span class="p">&lt;</span><span class="nt">html</span><span class="p">&gt;</span>
+<a id="__codelineno-35-4" name="__codelineno-35-4" href="#__codelineno-35-4"></a>    <span class="p">&lt;</span><span class="nt">head</span><span class="p">&gt;</span>
+<a id="__codelineno-35-5" name="__codelineno-35-5" href="#__codelineno-35-5"></a>      <span class="p">&lt;</span><span class="nt">title</span><span class="p">&gt;</span>Application QuiEst - erreurs<span class="p">&lt;/</span><span class="nt">title</span><span class="p">&gt;</span>
+<a id="__codelineno-35-6" name="__codelineno-35-6" href="#__codelineno-35-6"></a>  <span class="p">&lt;/</span><span class="nt">head</span><span class="p">&gt;</span>
+<a id="__codelineno-35-7" name="__codelineno-35-7" href="#__codelineno-35-7"></a>  <span class="p">&lt;</span><span class="nt">body</span> <span class="na">background</span><span class="o">=</span><span class="s">&quot;&lt;html:rewrite page=&quot;</span><span class="err">/</span><span class="na">images</span><span class="err">/</span><span class="na">standard</span><span class="err">.</span><span class="na">jpg</span><span class="err">&quot;</span><span class="p">/&gt;</span>&quot;&gt;
+<a id="__codelineno-35-8" name="__codelineno-35-8" href="#__codelineno-35-8"></a>        <span class="p">&lt;</span><span class="nt">h2</span> <span class="na">align</span><span class="o">=</span><span class="s">&quot;center&quot;</span><span class="p">&gt;</span>Application QuiEst - Erreurs<span class="p">&lt;/</span><span class="nt">h2</span><span class="p">&gt;</span>
+<a id="__codelineno-35-9" name="__codelineno-35-9" href="#__codelineno-35-9"></a>        <span class="p">&lt;</span><span class="nt">hr</span><span class="p">&gt;</span>
+<a id="__codelineno-35-10" name="__codelineno-35-10" href="#__codelineno-35-10"></a>      <span class="p">&lt;</span><span class="nt">h2</span><span class="p">&gt;</span>Les erreurs suivantes se sont produites<span class="p">&lt;/</span><span class="nt">h2</span><span class="p">&gt;</span>
+<a id="__codelineno-35-11" name="__codelineno-35-11" href="#__codelineno-35-11"></a>        <span class="p">&lt;</span><span class="nt">html:errors</span><span class="p">/&gt;</span>
+<a id="__codelineno-35-12" name="__codelineno-35-12" href="#__codelineno-35-12"></a>    <span class="p">&lt;</span><span class="nt">html:link</span> <span class="na">page</span><span class="o">=</span><span class="s">&quot;/retourLogins.do&quot;</span><span class="p">&gt;</span>
+<a id="__codelineno-35-13" name="__codelineno-35-13" href="#__codelineno-35-13"></a>            Retour au formulaire
+<a id="__codelineno-35-14" name="__codelineno-35-14" href="#__codelineno-35-14"></a>        <span class="p">&lt;/</span><span class="nt">html:link</span><span class="p">&gt;</span>    
+<a id="__codelineno-35-15" name="__codelineno-35-15" href="#__codelineno-35-15"></a>  <span class="p">&lt;/</span><span class="nt">body</span><span class="p">&gt;</span>
+<a id="__codelineno-35-16" name="__codelineno-35-16" href="#__codelineno-35-16"></a><span class="p">&lt;/</span><span class="nt">html</span><span class="p">&gt;</span>
+</code></pre></div>
+<h2 id="76-de-java-klassen">7.6. <span style="color: #4f81bd">De Java-klassen</span></h2>
+<p>Het bestand web.xml verwijst naar een Java-klasse:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a><span class="o">&lt;</span><span class="nx">web</span><span class="o">-</span><span class="nx">app</span><span class="o">&gt;</span>
+<a id="__codelineno-36-2" name="__codelineno-36-2" href="#__codelineno-36-2"></a><span class="w">    </span><span class="o">&lt;</span><span class="nx">servlet</span><span class="o">&gt;</span>
+<a id="__codelineno-36-3" name="__codelineno-36-3" href="#__codelineno-36-3"></a><span class="w">      </span><span class="o">&lt;</span><span class="nx">servlet</span><span class="o">-</span><span class="nx">name</span><span class="o">&gt;</span><span class="nx">strutsquiest2</span><span class="o">&lt;</span><span class="err">/servlet-name&gt;</span>
+<a id="__codelineno-36-4" name="__codelineno-36-4" href="#__codelineno-36-4"></a><span class="w">    </span><span class="o">&lt;</span><span class="nx">servlet</span><span class="o">-</span><span class="kd">class</span><span class="o">&gt;</span><span class="nx">istia</span><span class="p">.</span><span class="nx">st</span><span class="p">.</span><span class="nx">struts</span><span class="p">.</span><span class="nx">quiest</span><span class="p">.</span><span class="nx">Quiest2ActionServlet</span><span class="o">&lt;</span><span class="err">/servlet-class&gt;</span>
+<a id="__codelineno-36-5" name="__codelineno-36-5" href="#__codelineno-36-5"></a><span class="p">....</span>
+<a id="__codelineno-36-6" name="__codelineno-36-6" href="#__codelineno-36-6"></a><span class="w">  </span><span class="o">&lt;</span><span class="err">/servlet&gt;</span>
+<a id="__codelineno-36-7" name="__codelineno-36-7" href="#__codelineno-36-7"></a>
+<a id="__codelineno-36-8" name="__codelineno-36-8" href="#__codelineno-36-8"></a><span class="p">...</span>
+<a id="__codelineno-36-9" name="__codelineno-36-9" href="#__codelineno-36-9"></a><span class="o">&lt;</span><span class="err">/web-app&gt;</span>
+</code></pre></div>
+<p>Het configuratiebestand <strong>struts-config.xml</strong> verwijst naar twee Java-klassen:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a>      &lt;action
+<a id="__codelineno-37-2" name="__codelineno-37-2" href="#__codelineno-37-2"></a>          path=&quot;/infosLogin&quot;
+<a id="__codelineno-37-3" name="__codelineno-37-3" href="#__codelineno-37-3"></a>            name=&quot;formLogins&quot;
+<a id="__codelineno-37-4" name="__codelineno-37-4" href="#__codelineno-37-4"></a>            validate=&quot;false&quot; 
+<a id="__codelineno-37-5" name="__codelineno-37-5" href="#__codelineno-37-5"></a>            scope=&quot;session&quot;
+<a id="__codelineno-37-6" name="__codelineno-37-6" href="#__codelineno-37-6"></a>          type=&quot;istia.st.struts.quiest.InfosLoginAction&quot;
+<a id="__codelineno-37-7" name="__codelineno-37-7" href="#__codelineno-37-7"></a>      &gt;
+<a id="__codelineno-37-8" name="__codelineno-37-8" href="#__codelineno-37-8"></a>            &lt;forward name=&quot;afficherErreurs&quot; path=&quot;/vues/erreurs.jsp&quot;/&gt;
+<a id="__codelineno-37-9" name="__codelineno-37-9" href="#__codelineno-37-9"></a>            &lt;forward name=&quot;afficherInfos&quot; path=&quot;/vues/infos.jsp&quot;/&gt;            
+<a id="__codelineno-37-10" name="__codelineno-37-10" href="#__codelineno-37-10"></a>        &lt;/action&gt;
+<a id="__codelineno-37-11" name="__codelineno-37-11" href="#__codelineno-37-11"></a>
+<a id="__codelineno-37-12" name="__codelineno-37-12" href="#__codelineno-37-12"></a>      &lt;action
+<a id="__codelineno-37-13" name="__codelineno-37-13" href="#__codelineno-37-13"></a>          path=&quot;/init&quot;
+<a id="__codelineno-37-14" name="__codelineno-37-14" href="#__codelineno-37-14"></a>            name=&quot;formLogins&quot;
+<a id="__codelineno-37-15" name="__codelineno-37-15" href="#__codelineno-37-15"></a>            validate=&quot;false&quot; 
+<a id="__codelineno-37-16" name="__codelineno-37-16" href="#__codelineno-37-16"></a>            scope=&quot;session&quot;
+<a id="__codelineno-37-17" name="__codelineno-37-17" href="#__codelineno-37-17"></a>          type=&quot;istia.st.struts.quiest.SetupLoginsAction&quot;
+<a id="__codelineno-37-18" name="__codelineno-37-18" href="#__codelineno-37-18"></a>      &gt;
+<a id="__codelineno-37-19" name="__codelineno-37-19" href="#__codelineno-37-19"></a>            &lt;forward name=&quot;afficherLogins&quot; path=&quot;/vues/logins.jsp&quot;/&gt;
+<a id="__codelineno-37-20" name="__codelineno-37-20" href="#__codelineno-37-20"></a>            &lt;forward name=&quot;afficherErreurs&quot; path=&quot;/vues/erreurs.jsp&quot;/&gt;            
+<a id="__codelineno-37-21" name="__codelineno-37-21" href="#__codelineno-37-21"></a>        &lt;/action&gt;
+</code></pre></div>
+<h3 id="761-de-klasse-quiest2actionservlet">7.6.1. <span style="color: #4f81bd">De klasse Quiest2ActionServlet</span></h3>
+<p>De klasse <strong>Quiest2ActionServlet</strong> is afgeleid van de klasse <strong>ActionServlet</strong>, de Struts-controllerklasse. We leiden de klasse <strong>ActionServlet</strong> af om de methode <strong>init</strong> aan te passen. Deze methode, die slechts één keer wordt uitgevoerd bij het eerste laden van de servlet, stelt ons namelijk in staat om een bedrijfsobject van het type <strong>users</strong> aan te maken. Dit object hoeft namelijk maar één keer te worden aangemaakt en de methode <strong>init</strong> is een geschikte plek om dit te doen. Het object <strong>‘users’</strong> heeft twee bestanden nodig om te worden aangemaakt: de bestanden <strong>‘passwd’</strong> en <strong>‘group</strong>’. De locatie van deze twee bestanden wordt als parameters doorgegeven aan de servlet in het bestand <strong>web.xml</strong> van de applicatie:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a><span class="w">    </span><span class="o">&lt;</span><span class="nx">servlet</span><span class="o">&gt;</span>
+<a id="__codelineno-38-2" name="__codelineno-38-2" href="#__codelineno-38-2"></a><span class="w">      </span><span class="o">&lt;</span><span class="nx">servlet</span><span class="o">-</span><span class="nx">name</span><span class="o">&gt;</span><span class="nx">strutsquiest2</span><span class="o">&lt;</span><span class="err">/servlet-name&gt;</span>
+<a id="__codelineno-38-3" name="__codelineno-38-3" href="#__codelineno-38-3"></a><span class="w">    </span><span class="o">&lt;</span><span class="nx">servlet</span><span class="o">-</span><span class="kd">class</span><span class="o">&gt;</span><span class="nx">istia</span><span class="p">.</span><span class="nx">st</span><span class="p">.</span><span class="nx">struts</span><span class="p">.</span><span class="nx">quiest</span><span class="p">.</span><span class="nx">Quiest2ActionServlet</span><span class="o">&lt;</span><span class="err">/servlet-class&gt;</span>
+<a id="__codelineno-38-4" name="__codelineno-38-4" href="#__codelineno-38-4"></a><span class="w">    </span><span class="o">&lt;</span><span class="nx">init</span><span class="o">-</span><span class="nx">param</span><span class="o">&gt;</span>
+<a id="__codelineno-38-5" name="__codelineno-38-5" href="#__codelineno-38-5"></a><span class="w">        </span><span class="o">&lt;</span><span class="nx">param</span><span class="o">-</span><span class="nx">name</span><span class="o">&gt;</span><span class="nx">config</span><span class="o">&lt;</span><span class="err">/param-name&gt;</span>
+<a id="__codelineno-38-6" name="__codelineno-38-6" href="#__codelineno-38-6"></a><span class="w">      </span><span class="o">&lt;</span><span class="nx">param</span><span class="o">-</span><span class="nx">value</span><span class="o">&gt;</span><span class="err">/WEB-INF/struts-config.xml&lt;/param-value&gt;</span>
+<a id="__codelineno-38-7" name="__codelineno-38-7" href="#__codelineno-38-7"></a><span class="w">    </span><span class="o">&lt;</span><span class="err">/init-param&gt;</span>
+<a id="__codelineno-38-8" name="__codelineno-38-8" href="#__codelineno-38-8"></a><span class="w">    </span><span class="o">&lt;</span><span class="nx">init</span><span class="o">-</span><span class="nx">param</span><span class="o">&gt;</span>
+<a id="__codelineno-38-9" name="__codelineno-38-9" href="#__codelineno-38-9"></a><span class="w">        </span><span class="o">&lt;</span><span class="nx">param</span><span class="o">-</span><span class="nx">name</span><span class="o">&gt;</span><span class="nx">passwdFileName</span><span class="o">&lt;</span><span class="err">/param-name&gt;</span>
+<a id="__codelineno-38-10" name="__codelineno-38-10" href="#__codelineno-38-10"></a><span class="w">      </span><span class="o">&lt;</span><span class="nx">param</span><span class="o">-</span><span class="nx">value</span><span class="o">&gt;</span><span class="nx">data</span><span class="o">/</span><span class="nx">passwd</span><span class="o">&lt;</span><span class="err">/param-value&gt;</span>
+<a id="__codelineno-38-11" name="__codelineno-38-11" href="#__codelineno-38-11"></a><span class="w">    </span><span class="o">&lt;</span><span class="err">/init-param&gt;</span>
+<a id="__codelineno-38-12" name="__codelineno-38-12" href="#__codelineno-38-12"></a><span class="w">    </span><span class="o">&lt;</span><span class="nx">init</span><span class="o">-</span><span class="nx">param</span><span class="o">&gt;</span>
+<a id="__codelineno-38-13" name="__codelineno-38-13" href="#__codelineno-38-13"></a><span class="w">        </span><span class="o">&lt;</span><span class="nx">param</span><span class="o">-</span><span class="nx">name</span><span class="o">&gt;</span><span class="nx">groupFileName</span><span class="o">&lt;</span><span class="err">/param-name&gt;</span>
+<a id="__codelineno-38-14" name="__codelineno-38-14" href="#__codelineno-38-14"></a><span class="w">      </span><span class="o">&lt;</span><span class="nx">param</span><span class="o">-</span><span class="nx">value</span><span class="o">&gt;</span><span class="nx">data</span><span class="o">/</span><span class="nx">group</span><span class="o">&lt;</span><span class="err">/param-value&gt;</span>
+<a id="__codelineno-38-15" name="__codelineno-38-15" href="#__codelineno-38-15"></a><span class="w">    </span><span class="o">&lt;</span><span class="err">/init-param&gt;        </span>
+<a id="__codelineno-38-16" name="__codelineno-38-16" href="#__codelineno-38-16"></a><span class="w">  </span><span class="o">&lt;</span><span class="err">/servlet&gt;</span>
+</code></pre></div>
+<p>De code van de servlet is als volgt:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a><span class="kn">package</span><span class="w"> </span><span class="nn">istia.st.struts.quiest</span><span class="p">;</span>
+<a id="__codelineno-39-2" name="__codelineno-39-2" href="#__codelineno-39-2"></a>
+<a id="__codelineno-39-3" name="__codelineno-39-3" href="#__codelineno-39-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.*</span><span class="p">;</span>
+<a id="__codelineno-39-4" name="__codelineno-39-4" href="#__codelineno-39-4"></a><span class="kn">import</span><span class="w"> </span><span class="nn">javax.servlet.*</span><span class="p">;</span>
+<a id="__codelineno-39-5" name="__codelineno-39-5" href="#__codelineno-39-5"></a><span class="kn">import</span><span class="w"> </span><span class="nn">org.apache.struts.action.*</span><span class="p">;</span>
+<a id="__codelineno-39-6" name="__codelineno-39-6" href="#__codelineno-39-6"></a><span class="kn">import</span><span class="w"> </span><span class="nn">istia.st.users.*</span><span class="p">;</span>
+<a id="__codelineno-39-7" name="__codelineno-39-7" href="#__codelineno-39-7"></a>
+<a id="__codelineno-39-8" name="__codelineno-39-8" href="#__codelineno-39-8"></a><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Quiest2ActionServlet</span>
+<a id="__codelineno-39-9" name="__codelineno-39-9" href="#__codelineno-39-9"></a><span class="w">  </span><span class="kd">extends</span><span class="w"> </span><span class="n">ActionServlet</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-39-10" name="__codelineno-39-10" href="#__codelineno-39-10"></a>
+<a id="__codelineno-39-11" name="__codelineno-39-11" href="#__codelineno-39-11"></a><span class="w">   </span><span class="c1">// attributen van de servlet</span>
+<a id="__codelineno-39-12" name="__codelineno-39-12" href="#__codelineno-39-12"></a><span class="w">  </span><span class="kd">private</span><span class="w"> </span><span class="n">users</span><span class="w"> </span><span class="n">u</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
+<a id="__codelineno-39-13" name="__codelineno-39-13" href="#__codelineno-39-13"></a><span class="w">  </span><span class="kd">private</span><span class="w"> </span><span class="n">ActionErrors</span><span class="w"> </span><span class="n">erreurs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ActionErrors</span><span class="p">();</span>
+<a id="__codelineno-39-14" name="__codelineno-39-14" href="#__codelineno-39-14"></a><span class="w">  </span><span class="kd">private</span><span class="w"> </span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">tLogins</span><span class="p">;</span>
+<a id="__codelineno-39-15" name="__codelineno-39-15" href="#__codelineno-39-15"></a>
+<a id="__codelineno-39-16" name="__codelineno-39-16" href="#__codelineno-39-16"></a><span class="w">   </span><span class="c1">//init</span>
+<a id="__codelineno-39-17" name="__codelineno-39-17" href="#__codelineno-39-17"></a><span class="w">  </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">init</span><span class="p">()</span><span class="w"> </span><span class="kd">throws</span><span class="w"> </span><span class="n">ServletException</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-39-18" name="__codelineno-39-18" href="#__codelineno-39-18"></a>
+<a id="__codelineno-39-19" name="__codelineno-39-19" href="#__codelineno-39-19"></a><span class="w">    </span><span class="c1">// vergeet niet de bovenliggende klasse te initialiseren</span>
+<a id="__codelineno-39-20" name="__codelineno-39-20" href="#__codelineno-39-20"></a><span class="w">    </span><span class="kd">super</span><span class="p">.</span><span class="na">init</span><span class="p">();</span>
+<a id="__codelineno-39-21" name="__codelineno-39-21" href="#__codelineno-39-21"></a>
+<a id="__codelineno-39-22" name="__codelineno-39-22" href="#__codelineno-39-22"></a><span class="w">     </span><span class="c1">// lokale variabelen</span>
+<a id="__codelineno-39-23" name="__codelineno-39-23" href="#__codelineno-39-23"></a><span class="w">    </span><span class="kd">final</span><span class="w"> </span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">initParams</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="s">&quot;passwdFileName&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;groupFileName&quot;</span><span class="p">};</span>
+<a id="__codelineno-39-24" name="__codelineno-39-24" href="#__codelineno-39-24"></a><span class="w">    </span><span class="n">Properties</span><span class="w"> </span><span class="n">params</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Properties</span><span class="p">();</span>
+<a id="__codelineno-39-25" name="__codelineno-39-25" href="#__codelineno-39-25"></a>
+<a id="__codelineno-39-26" name="__codelineno-39-26" href="#__codelineno-39-26"></a><span class="w">    </span><span class="c1">// we halen de initialisatieparameters van de servlet op</span>
+<a id="__codelineno-39-27" name="__codelineno-39-27" href="#__codelineno-39-27"></a><span class="w">    </span><span class="n">ServletConfig</span><span class="w"> </span><span class="n">config</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">getServletConfig</span><span class="p">();</span>
+<a id="__codelineno-39-28" name="__codelineno-39-28" href="#__codelineno-39-28"></a><span class="w">    </span><span class="n">String</span><span class="w"> </span><span class="n">servletPath</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">config</span><span class="p">.</span><span class="na">getServletContext</span><span class="p">().</span><span class="na">getRealPath</span><span class="p">(</span><span class="s">&quot;/&quot;</span><span class="p">);</span>
+<a id="__codelineno-39-29" name="__codelineno-39-29" href="#__codelineno-39-29"></a><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">initParams</span><span class="p">.</span><span class="na">length</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-39-30" name="__codelineno-39-30" href="#__codelineno-39-30"></a><span class="w">      </span><span class="n">String</span><span class="w"> </span><span class="n">valeur</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">config</span><span class="p">.</span><span class="na">getInitParameter</span><span class="p">(</span><span class="n">initParams</span><span class="o">[</span><span class="n">i</span><span class="o">]</span><span class="p">);</span>
+<a id="__codelineno-39-31" name="__codelineno-39-31" href="#__codelineno-39-31"></a><span class="w">      </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">valeur</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-39-32" name="__codelineno-39-32" href="#__codelineno-39-32"></a><span class="w">        </span><span class="n">erreurs</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="n">ActionErrors</span><span class="p">.</span><span class="na">GLOBAL_ERROR</span><span class="p">,</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ActionError</span><span class="p">(</span><span class="s">&quot;parametreManquant&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">initParams</span><span class="o">[</span><span class="n">i</span><span class="o">]</span><span class="p">));</span>
+<a id="__codelineno-39-33" name="__codelineno-39-33" href="#__codelineno-39-33"></a><span class="w">        </span><span class="n">valeur</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;&quot;</span><span class="p">;</span>
+<a id="__codelineno-39-34" name="__codelineno-39-34" href="#__codelineno-39-34"></a><span class="w">      </span><span class="p">}</span>
+<a id="__codelineno-39-35" name="__codelineno-39-35" href="#__codelineno-39-35"></a><span class="w">       </span><span class="c1">// de parameter wordt opgeslagen</span>
+<a id="__codelineno-39-36" name="__codelineno-39-36" href="#__codelineno-39-36"></a><span class="w">      </span><span class="n">params</span><span class="p">.</span><span class="na">setProperty</span><span class="p">(</span><span class="n">initParams</span><span class="o">[</span><span class="n">i</span><span class="o">]</span><span class="p">,</span><span class="w"> </span><span class="n">valeur</span><span class="p">);</span>
+<a id="__codelineno-39-37" name="__codelineno-39-37" href="#__codelineno-39-37"></a><span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="c1">//for</span>
+<a id="__codelineno-39-38" name="__codelineno-39-38" href="#__codelineno-39-38"></a><span class="w">     </span><span class="c1">// terugkeren als er initialisatiefouten zijn opgetreden</span>
+<a id="__codelineno-39-39" name="__codelineno-39-39" href="#__codelineno-39-39"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">erreurs</span><span class="p">.</span><span class="na">size</span><span class="p">()</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-39-40" name="__codelineno-39-40" href="#__codelineno-39-40"></a><span class="w">      </span><span class="k">return</span><span class="p">;</span>
+<a id="__codelineno-39-41" name="__codelineno-39-41" href="#__codelineno-39-41"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-39-42" name="__codelineno-39-42" href="#__codelineno-39-42"></a><span class="w">     </span><span class="c1">// er wordt een users-object aangemaakt</span>
+<a id="__codelineno-39-43" name="__codelineno-39-43" href="#__codelineno-39-43"></a><span class="w">    </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-39-44" name="__codelineno-39-44" href="#__codelineno-39-44"></a><span class="w">      </span><span class="n">u</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">users</span><span class="p">(</span><span class="n">servletPath</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot;/&quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">params</span><span class="p">.</span><span class="na">getProperty</span><span class="p">(</span><span class="s">&quot;passwdFileName&quot;</span><span class="p">),</span>
+<a id="__codelineno-39-45" name="__codelineno-39-45" href="#__codelineno-39-45"></a><span class="w">                    </span><span class="n">servletPath</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot;/&quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">params</span><span class="p">.</span><span class="na">getProperty</span><span class="p">(</span><span class="s">&quot;groupFileName&quot;</span><span class="p">),</span><span class="w"> </span><span class="kc">null</span><span class="p">);</span>
+<a id="__codelineno-39-46" name="__codelineno-39-46" href="#__codelineno-39-46"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-39-47" name="__codelineno-39-47" href="#__codelineno-39-47"></a><span class="w">    </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">Exception</span><span class="w"> </span><span class="n">ex</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-39-48" name="__codelineno-39-48" href="#__codelineno-39-48"></a><span class="w">      </span><span class="n">erreurs</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="n">ActionErrors</span><span class="p">.</span><span class="na">GLOBAL_ERROR</span><span class="p">,</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ActionError</span><span class="p">(</span><span class="s">&quot;usersException&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">ex</span><span class="p">.</span><span class="na">getMessage</span><span class="p">()));</span>
+<a id="__codelineno-39-49" name="__codelineno-39-49" href="#__codelineno-39-49"></a><span class="w">      </span><span class="k">return</span><span class="p">;</span>
+<a id="__codelineno-39-50" name="__codelineno-39-50" href="#__codelineno-39-50"></a><span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="c1">//catch</span>
+<a id="__codelineno-39-51" name="__codelineno-39-51" href="#__codelineno-39-51"></a><span class="w">     </span><span class="c1">// de lijst met logins wordt opgehaald</span>
+<a id="__codelineno-39-52" name="__codelineno-39-52" href="#__codelineno-39-52"></a><span class="w">    </span><span class="n">tLogins</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">String</span><span class="o">[</span><span class="n">u</span><span class="p">.</span><span class="na">getUsersByLogin</span><span class="p">().</span><span class="na">size</span><span class="p">()</span><span class="o">]</span><span class="p">;</span>
+<a id="__codelineno-39-53" name="__codelineno-39-53" href="#__codelineno-39-53"></a><span class="w">    </span><span class="n">Enumeration</span><span class="w"> </span><span class="n">eLogins</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">u</span><span class="p">.</span><span class="na">getUsersByLogin</span><span class="p">().</span><span class="na">keys</span><span class="p">();</span>
+<a id="__codelineno-39-54" name="__codelineno-39-54" href="#__codelineno-39-54"></a><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">tLogins</span><span class="p">.</span><span class="na">length</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-39-55" name="__codelineno-39-55" href="#__codelineno-39-55"></a><span class="w">      </span><span class="n">tLogins</span><span class="o">[</span><span class="n">i</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">String</span><span class="p">)</span><span class="w"> </span><span class="n">eLogins</span><span class="p">.</span><span class="na">nextElement</span><span class="p">();</span>
+<a id="__codelineno-39-56" name="__codelineno-39-56" href="#__codelineno-39-56"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-39-57" name="__codelineno-39-57" href="#__codelineno-39-57"></a><span class="w">     </span><span class="c1">// de logins worden gesorteerd</span>
+<a id="__codelineno-39-58" name="__codelineno-39-58" href="#__codelineno-39-58"></a><span class="w">    </span><span class="n">Arrays</span><span class="p">.</span><span class="na">sort</span><span class="p">(</span><span class="n">tLogins</span><span class="p">);</span>
+<a id="__codelineno-39-59" name="__codelineno-39-59" href="#__codelineno-39-59"></a><span class="w">  </span><span class="p">}</span><span class="w"> </span><span class="c1">//init</span>
+<a id="__codelineno-39-60" name="__codelineno-39-60" href="#__codelineno-39-60"></a>
+<a id="__codelineno-39-61" name="__codelineno-39-61" href="#__codelineno-39-61"></a><span class="w">   </span><span class="c1">// methode voor toegang tot de privégegevens van de servlet</span>
+<a id="__codelineno-39-62" name="__codelineno-39-62" href="#__codelineno-39-62"></a><span class="w">  </span><span class="kd">public</span><span class="w"> </span><span class="n">Object</span><span class="o">[]</span><span class="w"> </span><span class="nf">getInfos</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-39-63" name="__codelineno-39-63" href="#__codelineno-39-63"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Object</span><span class="o">[]</span><span class="w"> </span><span class="p">{</span><span class="n">erreurs</span><span class="p">,</span><span class="w"> </span><span class="n">u</span><span class="p">,</span><span class="w"> </span><span class="n">tLogins</span><span class="p">};</span>
+<a id="__codelineno-39-64" name="__codelineno-39-64" href="#__codelineno-39-64"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-39-65" name="__codelineno-39-65" href="#__codelineno-39-65"></a><span class="p">}</span>
+</code></pre></div>
+<p>Kort samengevat werkt de methode <strong>init</strong> als volgt:</p>
+<ul>
+  <li>eerst wordt de <b>init-methode </b>van de bovenliggende klasse (<b>ActionServlet</b>) aangeroepen, zodat deze correct wordt geïnitialiseerd
+  </li>
+  <li>Vervolgens worden de initialisatieparameters ingelezen. Als er parameters ontbreken, wordt het privé-attribuut <b>ActionErrors ‘fouten’ </b>bijgewerkt.
+  </li>
+  <li>Als de initialisatieparameters wel aanwezig zijn, wordt een <b>`users`</b>-object aangemaakt. Bij het aanmaken kan een uitzondering worden gegenereerd. In dat geval wordt het attribuut `<b>ActionErrors</b>` `<b>erreurs</b>` gevuld.
+  </li>
+  <li>Als het aanmaken goed is verlopen, wordt uit het aangemaakte object de lijst met alle logins opgehaald en wordt deze gesorteerd in een array die in het privé-attribuut <b>String[] tLogins </b>wordt opgeslagen.
+  </li>
+  <li>Het aangemaakte object `<b>users` </b>wordt opgeslagen in het privé-attribuut `<b>users u</b>`.
+  </li>
+  <li>Met de openbare methode <b>getInfos </b>kunnen de drie privé-attributen (u, fouten, tLogins) in een array van objecten worden opgehaald.
+  </li>
+</ul>
+
+<h3 id="762-de-klasse-setuploginsaction">7.6.2. <span style="color: #4f81bd">De klasse SetupLoginsAction</span></h3>
+<p>Deze actie heeft tot doel het object <strong>DynaActionForm formLogins</strong> te initialiseren. Dit object, dat in de sessie is geplaatst, hoeft daarna niet meer opnieuw te worden geïnitialiseerd. De actie <strong>SetupLoginsAction</strong> vindt dus slechts één keer plaats. De code ervan is als volgt:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-40-1" name="__codelineno-40-1" href="#__codelineno-40-1"></a><span class="kn">package</span><span class="w"> </span><span class="nn">istia.st.struts.quiest</span><span class="p">;</span>
+<a id="__codelineno-40-2" name="__codelineno-40-2" href="#__codelineno-40-2"></a>
+<a id="__codelineno-40-3" name="__codelineno-40-3" href="#__codelineno-40-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">java.io.*</span><span class="p">;</span>
+<a id="__codelineno-40-4" name="__codelineno-40-4" href="#__codelineno-40-4"></a><span class="kn">import</span><span class="w"> </span><span class="nn">javax.servlet.*</span><span class="p">;</span>
+<a id="__codelineno-40-5" name="__codelineno-40-5" href="#__codelineno-40-5"></a><span class="kn">import</span><span class="w"> </span><span class="nn">javax.servlet.http.*</span><span class="p">;</span>
+<a id="__codelineno-40-6" name="__codelineno-40-6" href="#__codelineno-40-6"></a><span class="kn">import</span><span class="w"> </span><span class="nn">org.apache.struts.action.*</span><span class="p">;</span>
+<a id="__codelineno-40-7" name="__codelineno-40-7" href="#__codelineno-40-7"></a>
+<a id="__codelineno-40-8" name="__codelineno-40-8" href="#__codelineno-40-8"></a><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">SetupLoginsAction</span>
+<a id="__codelineno-40-9" name="__codelineno-40-9" href="#__codelineno-40-9"></a><span class="w">  </span><span class="kd">extends</span><span class="w"> </span><span class="n">Action</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-40-10" name="__codelineno-40-10" href="#__codelineno-40-10"></a>
+<a id="__codelineno-40-11" name="__codelineno-40-11" href="#__codelineno-40-11"></a><span class="w">  </span><span class="kd">public</span><span class="w"> </span><span class="n">ActionForward</span><span class="w"> </span><span class="nf">execute</span><span class="p">(</span><span class="n">ActionMapping</span><span class="w"> </span><span class="n">mapping</span><span class="p">,</span><span class="w"> </span><span class="n">ActionForm</span><span class="w"> </span><span class="n">form</span><span class="p">,</span>
+<a id="__codelineno-40-12" name="__codelineno-40-12" href="#__codelineno-40-12"></a><span class="w">                               </span><span class="n">HttpServletRequest</span><span class="w"> </span><span class="n">request</span><span class="p">,</span><span class="w"> </span><span class="n">HttpServletResponse</span><span class="w"> </span><span class="n">response</span><span class="p">)</span><span class="w"> </span><span class="kd">throws</span><span class="w"> </span><span class="n">IOException</span><span class="p">,</span><span class="n">ServletException</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-40-13" name="__codelineno-40-13" href="#__codelineno-40-13"></a>
+<a id="__codelineno-40-14" name="__codelineno-40-14" href="#__codelineno-40-14"></a><span class="w">     </span><span class="c1">// het weer te geven formulier wordt voorbereid</span>
+<a id="__codelineno-40-15" name="__codelineno-40-15" href="#__codelineno-40-15"></a><span class="w">     </span><span class="c1">// de gegevens van de controller-servlet worden opgehaald</span>
+<a id="__codelineno-40-16" name="__codelineno-40-16" href="#__codelineno-40-16"></a><span class="w">     </span><span class="c1">// info=(ActionErrors fouten, gebruikers u, String[] tLogins)</span>
+<a id="__codelineno-40-17" name="__codelineno-40-17" href="#__codelineno-40-17"></a><span class="w">    </span><span class="n">Object</span><span class="o">[]</span><span class="w"> </span><span class="n">infos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="p">(</span><span class="n">Quiest2ActionServlet</span><span class="p">)</span><span class="k">this</span><span class="p">.</span><span class="na">getServlet</span><span class="p">()).</span><span class="na">getInfos</span><span class="p">();</span>
+<a id="__codelineno-40-18" name="__codelineno-40-18" href="#__codelineno-40-18"></a>
+<a id="__codelineno-40-19" name="__codelineno-40-19" href="#__codelineno-40-19"></a><span class="w">     </span><span class="c1">// zijn er initialisatiefouten opgetreden?</span>
+<a id="__codelineno-40-20" name="__codelineno-40-20" href="#__codelineno-40-20"></a><span class="w">    </span><span class="n">ActionErrors</span><span class="w"> </span><span class="n">erreurs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">ActionErrors</span><span class="p">)</span><span class="w"> </span><span class="n">infos</span><span class="o">[</span><span class="mi">0</span><span class="o">]</span><span class="p">;</span>
+<a id="__codelineno-40-21" name="__codelineno-40-21" href="#__codelineno-40-21"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">erreurs</span><span class="p">.</span><span class="na">isEmpty</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-40-22" name="__codelineno-40-22" href="#__codelineno-40-22"></a><span class="w">      </span><span class="k">this</span><span class="p">.</span><span class="na">saveErrors</span><span class="p">(</span><span class="n">request</span><span class="p">,</span><span class="w"> </span><span class="n">erreurs</span><span class="p">);</span>
+<a id="__codelineno-40-23" name="__codelineno-40-23" href="#__codelineno-40-23"></a><span class="w">      </span><span class="k">return</span><span class="w"> </span><span class="n">mapping</span><span class="p">.</span><span class="na">findForward</span><span class="p">(</span><span class="s">&quot;afficherErreurs&quot;</span><span class="p">);</span>
+<a id="__codelineno-40-24" name="__codelineno-40-24" href="#__codelineno-40-24"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-40-25" name="__codelineno-40-25" href="#__codelineno-40-25"></a>
+<a id="__codelineno-40-26" name="__codelineno-40-26" href="#__codelineno-40-26"></a><span class="w">     </span><span class="c1">// we vullen de inloggegevens in het formulier in</span>
+<a id="__codelineno-40-27" name="__codelineno-40-27" href="#__codelineno-40-27"></a><span class="w">    </span><span class="n">DynaActionForm</span><span class="w"> </span><span class="n">formLogins</span><span class="o">=</span><span class="p">(</span><span class="n">DynaActionForm</span><span class="p">)</span><span class="w"> </span><span class="n">form</span><span class="p">;</span>
+<a id="__codelineno-40-28" name="__codelineno-40-28" href="#__codelineno-40-28"></a><span class="w">    </span><span class="n">formLogins</span><span class="p">.</span><span class="na">set</span><span class="p">(</span><span class="s">&quot;tLogins&quot;</span><span class="p">,</span><span class="n">infos</span><span class="o">[</span><span class="mi">2</span><span class="o">]</span><span class="p">);</span>
+<a id="__codelineno-40-29" name="__codelineno-40-29" href="#__codelineno-40-29"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">mapping</span><span class="p">.</span><span class="na">findForward</span><span class="p">(</span><span class="s">&quot;afficherLogins&quot;</span><span class="p">);</span>
+<a id="__codelineno-40-30" name="__codelineno-40-30" href="#__codelineno-40-30"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-40-31" name="__codelineno-40-31" href="#__codelineno-40-31"></a><span class="p">}</span>
+</code></pre></div>
+<p>Net als bij alle Struts-acties bevindt de code zich in de methode <code>**execute</code>**. Deze methode:</p>
+<ul>
+  <li>haalt bij de Struts-controller de informatie op die deze via de methode `<b>init`</b> heeft opgeslagen. Dit gebeurt via de methode `<b>getServlet</b>()` van de klasse `<b>Action</b>`.
+  </li>
+  <li>daaronder bevindt zich het attribuut <b>ActionErrors </b>(<b>fouten </b>van de controller). Als deze foutenlijst niet leeg is, wordt deze in de query opgenomen en wordt de weergave van de view <b>erreurs.jsp</b> opgevraagd.
+  </li>
+  <li>Als de foutenlijst leeg is, wordt aan het veld <b>tLogins </b>van de bean <b>formLogins </b>de lijst met aanmeldingen toegewezen die aanvankelijk door de controller is aangemaakt. Vervolgens wordt de weergave van de view <b>logins.jsp</b> opgevraagd, die de lijst met aanmeldingen weergeeft.
+  </li>
+</ul>
+
+<h3 id="763-de-klassen-infosloginbean-en-infosloginaction">7.6.3. <span style="color: #4f81bd">De klassen InfosLoginBean en InfosLoginAction</span></h3>
+<p>De actie <strong>InfosLoginAction</strong> heeft tot doel de informatie op te halen die hoort bij de door de gebruiker gekozen login en deze aan de gebruiker te presenteren. De informatie wordt verzameld in een object van het type <strong>InfosLoginBean</strong>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-41-1" name="__codelineno-41-1" href="#__codelineno-41-1"></a><span class="kn">package</span><span class="w"> </span><span class="nn">istia.st.struts.quiest</span><span class="p">;</span>
+<a id="__codelineno-41-2" name="__codelineno-41-2" href="#__codelineno-41-2"></a>
+<a id="__codelineno-41-3" name="__codelineno-41-3" href="#__codelineno-41-3"></a><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">InfosLoginBean</span><span class="w"> </span><span class="kd">implements</span><span class="w"> </span><span class="n">java</span><span class="p">.</span><span class="na">io</span><span class="p">.</span><span class="na">Serializable</span><span class="p">{</span>
+<a id="__codelineno-41-4" name="__codelineno-41-4" href="#__codelineno-41-4"></a>
+<a id="__codelineno-41-5" name="__codelineno-41-5" href="#__codelineno-41-5"></a><span class="w">   </span><span class="c1">// bean die de benodigde informatie voor de informatiepagina bevat</span>
+<a id="__codelineno-41-6" name="__codelineno-41-6" href="#__codelineno-41-6"></a><span class="w">  </span><span class="kd">private</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">titre</span><span class="p">;</span>
+<a id="__codelineno-41-7" name="__codelineno-41-7" href="#__codelineno-41-7"></a><span class="w">  </span><span class="kd">private</span><span class="w"> </span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">infosLogin</span><span class="p">;</span>
+<a id="__codelineno-41-8" name="__codelineno-41-8" href="#__codelineno-41-8"></a>
+<a id="__codelineno-41-9" name="__codelineno-41-9" href="#__codelineno-41-9"></a><span class="w">  </span><span class="c1">// constructor</span>
+<a id="__codelineno-41-10" name="__codelineno-41-10" href="#__codelineno-41-10"></a><span class="w">  </span><span class="kd">public</span><span class="w"> </span><span class="nf">InfosLoginBean</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">titre</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">infosLogin</span><span class="p">){</span>
+<a id="__codelineno-41-11" name="__codelineno-41-11" href="#__codelineno-41-11"></a><span class="w">    </span><span class="k">this</span><span class="p">.</span><span class="na">titre</span><span class="o">=</span><span class="n">titre</span><span class="p">;</span>
+<a id="__codelineno-41-12" name="__codelineno-41-12" href="#__codelineno-41-12"></a><span class="w">    </span><span class="k">this</span><span class="p">.</span><span class="na">infosLogin</span><span class="o">=</span><span class="n">infosLogin</span><span class="p">;</span>
+<a id="__codelineno-41-13" name="__codelineno-41-13" href="#__codelineno-41-13"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-41-14" name="__codelineno-41-14" href="#__codelineno-41-14"></a>
+<a id="__codelineno-41-15" name="__codelineno-41-15" href="#__codelineno-41-15"></a><span class="w">   </span><span class="c1">// getters</span>
+<a id="__codelineno-41-16" name="__codelineno-41-16" href="#__codelineno-41-16"></a><span class="w">  </span><span class="kd">public</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="nf">getTitre</span><span class="p">(){</span>
+<a id="__codelineno-41-17" name="__codelineno-41-17" href="#__codelineno-41-17"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="na">titre</span><span class="p">;</span>
+<a id="__codelineno-41-18" name="__codelineno-41-18" href="#__codelineno-41-18"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-41-19" name="__codelineno-41-19" href="#__codelineno-41-19"></a><span class="w">  </span><span class="kd">public</span><span class="w"> </span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="nf">getInfosLogin</span><span class="p">(){</span>
+<a id="__codelineno-41-20" name="__codelineno-41-20" href="#__codelineno-41-20"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="na">infosLogin</span><span class="p">;</span>
+<a id="__codelineno-41-21" name="__codelineno-41-21" href="#__codelineno-41-21"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-41-22" name="__codelineno-41-22" href="#__codelineno-41-22"></a><span class="w">  </span><span class="kd">public</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="nf">getInfosLogin</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="p">){</span>
+<a id="__codelineno-41-23" name="__codelineno-41-23" href="#__codelineno-41-23"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="na">infosLogin</span><span class="o">[</span><span class="n">i</span><span class="o">]</span><span class="p">;</span>
+<a id="__codelineno-41-24" name="__codelineno-41-24" href="#__codelineno-41-24"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-41-25" name="__codelineno-41-25" href="#__codelineno-41-25"></a><span class="p">}</span>
+</code></pre></div>
+<p>De vorige klasse is een bean, c.a.d. Een Java-klasse waarin een privé-attribuut <strong>T unAttribut</strong> automatisch wordt gekoppeld aan twee privé-methoden:</p>
+<ul>
+  <li>void setUnAttribut(T waarde){unAttribut=waarde;}
+  </li>
+  <li>T getUnAttribut(){ return unAttribut;}
+  </li>
+</ul>
+
+<p>Let op de speciale syntaxis van <strong>de</strong> <strong>get-</strong> en <strong>set-methoden</strong>. Als het attribuut een array <strong>T[] unAttribut</strong> is, kunnen er <strong>get-</strong> en <strong>set-methoden</strong> worden aangemaakt voor de elementen van de array:</p>
+<ul>
+  <li>void setUnAttribut(T waarde, int i){unAttribut[i]=waarde;}
+  </li>
+  <li>T getUnAttribut(int i){ return unAttribut[i];}
+  </li>
+</ul>
+
+<p>Om dit beter te begrijpen, bekijken we nog eens de code van de weergave <strong>infos.jsp,</strong> die moet worden verzonden na de actie <strong>InfosLoginAction</strong>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-42-1" name="__codelineno-42-1" href="#__codelineno-42-1"></a><span class="err">&lt;</span>%@ taglib uri=&quot;/WEB-INF/struts-html.tld&quot; prefix=&quot;html&quot; %&gt;
+<a id="__codelineno-42-2" name="__codelineno-42-2" href="#__codelineno-42-2"></a><span class="err">&lt;</span>%@ taglib uri=&quot;/WEB-INF/struts-bean.tld&quot; prefix=&quot;bean&quot; %&gt;
+<a id="__codelineno-42-3" name="__codelineno-42-3" href="#__codelineno-42-3"></a>
+<a id="__codelineno-42-4" name="__codelineno-42-4" href="#__codelineno-42-4"></a><span class="p">&lt;</span><span class="nt">html</span><span class="p">&gt;</span>
+<a id="__codelineno-42-5" name="__codelineno-42-5" href="#__codelineno-42-5"></a>    <span class="p">&lt;</span><span class="nt">head</span><span class="p">&gt;</span>
+<a id="__codelineno-42-6" name="__codelineno-42-6" href="#__codelineno-42-6"></a>      <span class="p">&lt;</span><span class="nt">title</span><span class="p">&gt;&lt;</span><span class="nt">bean:write</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;infosLoginBean&quot;</span> <span class="na">scope</span><span class="o">=</span><span class="s">&quot;request&quot;</span> <span class="na">property</span><span class="o">=</span><span class="s">&quot;titre&quot;</span><span class="p">/&gt;&lt;/</span><span class="nt">title</span><span class="p">&gt;</span>
+<a id="__codelineno-42-7" name="__codelineno-42-7" href="#__codelineno-42-7"></a>  <span class="p">&lt;/</span><span class="nt">head</span><span class="p">&gt;</span>
+<a id="__codelineno-42-8" name="__codelineno-42-8" href="#__codelineno-42-8"></a>  <span class="p">&lt;</span><span class="nt">body</span> <span class="na">background</span><span class="o">=</span><span class="s">&quot;&lt;html:rewrite page=&quot;</span><span class="err">/</span><span class="na">images</span><span class="err">/</span><span class="na">standard</span><span class="err">.</span><span class="na">jpg</span><span class="err">&quot;</span><span class="p">/&gt;</span>&quot;&gt;
+<a id="__codelineno-42-9" name="__codelineno-42-9" href="#__codelineno-42-9"></a>      <span class="p">&lt;</span><span class="nt">h2</span><span class="p">&gt;&lt;</span><span class="nt">bean:write</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;infosLoginBean&quot;</span> <span class="na">scope</span><span class="o">=</span><span class="s">&quot;request&quot;</span> <span class="na">property</span><span class="o">=</span><span class="s">&quot;titre&quot;</span><span class="p">/&gt;&lt;/</span><span class="nt">h2</span><span class="p">&gt;</span>
+<a id="__codelineno-42-10" name="__codelineno-42-10" href="#__codelineno-42-10"></a>    <span class="p">&lt;</span><span class="nt">hr</span><span class="p">&gt;</span>
+<a id="__codelineno-42-11" name="__codelineno-42-11" href="#__codelineno-42-11"></a>    <span class="p">&lt;</span><span class="nt">table</span> <span class="na">border</span><span class="o">=</span><span class="s">&quot;1&quot;</span><span class="p">&gt;</span>
+<a id="__codelineno-42-12" name="__codelineno-42-12" href="#__codelineno-42-12"></a>            <span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;</span>
+<a id="__codelineno-42-13" name="__codelineno-42-13" href="#__codelineno-42-13"></a>                <span class="p">&lt;</span><span class="nt">th</span><span class="p">&gt;</span>login<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;&lt;</span><span class="nt">th</span><span class="p">&gt;</span>pwd<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;&lt;</span><span class="nt">th</span><span class="p">&gt;</span>uid<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;&lt;</span><span class="nt">th</span><span class="p">&gt;</span>gid<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;&lt;</span><span class="nt">th</span><span class="p">&gt;</span>id<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;&lt;</span><span class="nt">th</span><span class="p">&gt;</span>dir<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;&lt;</span><span class="nt">th</span><span class="p">&gt;</span>shell<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+<a id="__codelineno-42-14" name="__codelineno-42-14" href="#__codelineno-42-14"></a>            <span class="p">&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+<a id="__codelineno-42-15" name="__codelineno-42-15" href="#__codelineno-42-15"></a>            <span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;</span>
+<a id="__codelineno-42-16" name="__codelineno-42-16" href="#__codelineno-42-16"></a>                <span class="p">&lt;</span><span class="nt">td</span><span class="p">&gt;&lt;</span><span class="nt">bean:write</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;infosLoginBean&quot;</span> <span class="na">scope</span><span class="o">=</span><span class="s">&quot;request&quot;</span> <span class="na">property</span><span class="o">=</span><span class="s">&quot;infosLogin[0]&quot;</span><span class="p">/&gt;&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+<a id="__codelineno-42-17" name="__codelineno-42-17" href="#__codelineno-42-17"></a>                <span class="p">&lt;</span><span class="nt">td</span><span class="p">&gt;&lt;</span><span class="nt">bean:write</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;infosLoginBean&quot;</span> <span class="na">scope</span><span class="o">=</span><span class="s">&quot;request&quot;</span> <span class="na">property</span><span class="o">=</span><span class="s">&quot;infosLogin[1]&quot;</span><span class="p">/&gt;&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+<a id="__codelineno-42-18" name="__codelineno-42-18" href="#__codelineno-42-18"></a>                <span class="p">&lt;</span><span class="nt">td</span><span class="p">&gt;&lt;</span><span class="nt">bean:write</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;infosLoginBean&quot;</span> <span class="na">scope</span><span class="o">=</span><span class="s">&quot;request&quot;</span> <span class="na">property</span><span class="o">=</span><span class="s">&quot;infosLogin[2]&quot;</span><span class="p">/&gt;&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+<a id="__codelineno-42-19" name="__codelineno-42-19" href="#__codelineno-42-19"></a>                <span class="p">&lt;</span><span class="nt">td</span><span class="p">&gt;&lt;</span><span class="nt">bean:write</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;infosLoginBean&quot;</span> <span class="na">scope</span><span class="o">=</span><span class="s">&quot;request&quot;</span> <span class="na">property</span><span class="o">=</span><span class="s">&quot;infosLogin[3]&quot;</span><span class="p">/&gt;&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+<a id="__codelineno-42-20" name="__codelineno-42-20" href="#__codelineno-42-20"></a>                <span class="p">&lt;</span><span class="nt">td</span><span class="p">&gt;&lt;</span><span class="nt">bean:write</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;infosLoginBean&quot;</span> <span class="na">scope</span><span class="o">=</span><span class="s">&quot;request&quot;</span> <span class="na">property</span><span class="o">=</span><span class="s">&quot;infosLogin[4]&quot;</span><span class="p">/&gt;&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+<a id="__codelineno-42-21" name="__codelineno-42-21" href="#__codelineno-42-21"></a>                <span class="p">&lt;</span><span class="nt">td</span><span class="p">&gt;&lt;</span><span class="nt">bean:write</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;infosLoginBean&quot;</span> <span class="na">scope</span><span class="o">=</span><span class="s">&quot;request&quot;</span> <span class="na">property</span><span class="o">=</span><span class="s">&quot;infosLogin[5]&quot;</span><span class="p">/&gt;&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+<a id="__codelineno-42-22" name="__codelineno-42-22" href="#__codelineno-42-22"></a>                <span class="p">&lt;</span><span class="nt">td</span><span class="p">&gt;&lt;</span><span class="nt">bean:write</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;infosLoginBean&quot;</span> <span class="na">scope</span><span class="o">=</span><span class="s">&quot;request&quot;</span> <span class="na">property</span><span class="o">=</span><span class="s">&quot;infosLogin[6]&quot;</span><span class="p">/&gt;&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>            
+<a id="__codelineno-42-23" name="__codelineno-42-23" href="#__codelineno-42-23"></a>            <span class="p">&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>                                                                                                                                                                                                                
+<a id="__codelineno-42-24" name="__codelineno-42-24" href="#__codelineno-42-24"></a>    <span class="p">&lt;/</span><span class="nt">table</span><span class="p">&gt;</span>                                      
+<a id="__codelineno-42-25" name="__codelineno-42-25" href="#__codelineno-42-25"></a>    <span class="p">&lt;</span><span class="nt">br</span><span class="p">&gt;</span>
+<a id="__codelineno-42-26" name="__codelineno-42-26" href="#__codelineno-42-26"></a>    <span class="p">&lt;</span><span class="nt">html:link</span> <span class="na">page</span><span class="o">=</span><span class="s">&quot;/retourLogins.do&quot;</span><span class="p">&gt;</span>
+<a id="__codelineno-42-27" name="__codelineno-42-27" href="#__codelineno-42-27"></a>            Retour au formulaire
+<a id="__codelineno-42-28" name="__codelineno-42-28" href="#__codelineno-42-28"></a>        <span class="p">&lt;/</span><span class="nt">html:link</span><span class="p">&gt;</span>        
+<a id="__codelineno-42-29" name="__codelineno-42-29" href="#__codelineno-42-29"></a>  <span class="p">&lt;/</span><span class="nt">body</span><span class="p">&gt;</span>
+<a id="__codelineno-42-30" name="__codelineno-42-30" href="#__codelineno-42-30"></a><span class="p">&lt;/</span><span class="nt">html</span><span class="p">&gt;</span>
+</code></pre></div>
+<p>Laten we de volgende tag eens bekijken:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-43-1" name="__codelineno-43-1" href="#__codelineno-43-1"></a>&lt;bean:write name=&quot;infosLoginBean&quot; scope=&quot;request&quot; property=&quot;titre&quot;/&gt;
+</code></pre></div>
+<p>Er wordt gevraagd om de waarde van het veld <strong>‘titel’</strong> (property) van het object <strong>infosLoginBean</strong> (name) dat in de query (scope) is opgenomen, te schrijven. De te schrijven waarde wordt verkregen via <strong>request.getAttribute(&quot;infosLoginBean&quot;).getTitre()</strong>. De methode getTitre moet dus bestaan in de klasse <strong>InfosLoginBean</strong>. Dat is het geval. De tag </p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-44-1" name="__codelineno-44-1" href="#__codelineno-44-1"></a>&lt;bean:write name=&quot;infosLoginBean&quot; scope=&quot;request&quot; property=&quot;infosLogin[0]&quot;/&gt;
+</code></pre></div>
+<p>vraagt om de waarde van het element <strong>infosLogin[0]</strong> van het object <strong>infosLoginBean, dat</strong> in de aanroep is opgegeven, te schrijven. De te schrijven waarde wordt verkregen via <strong>request.getAttribute(&quot;infosLoginBean&quot;).getInfosLogin(0)</strong>. De methode <strong>getInfosLogin(int i)</strong> moet dus bestaan in de klasse <strong>InfosLoginBean</strong>. Dat is het geval.</p>
+<p>De klasse <strong>InfosLoginAction</strong> is bedoeld om het voorgaande object <strong>InfosLoginBean</strong> te construeren op basis van een door de gebruiker gekozen login. De code ervan is als volgt:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-45-1" name="__codelineno-45-1" href="#__codelineno-45-1"></a><span class="kn">package</span><span class="w"> </span><span class="nn">istia.st.struts.quiest</span><span class="p">;</span>
+<a id="__codelineno-45-2" name="__codelineno-45-2" href="#__codelineno-45-2"></a>
+<a id="__codelineno-45-3" name="__codelineno-45-3" href="#__codelineno-45-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">java.io.*</span><span class="p">;</span>
+<a id="__codelineno-45-4" name="__codelineno-45-4" href="#__codelineno-45-4"></a><span class="kn">import</span><span class="w"> </span><span class="nn">javax.servlet.*</span><span class="p">;</span>
+<a id="__codelineno-45-5" name="__codelineno-45-5" href="#__codelineno-45-5"></a><span class="kn">import</span><span class="w"> </span><span class="nn">javax.servlet.http.*</span><span class="p">;</span>
+<a id="__codelineno-45-6" name="__codelineno-45-6" href="#__codelineno-45-6"></a><span class="kn">import</span><span class="w"> </span><span class="nn">org.apache.struts.action.*</span><span class="p">;</span>
+<a id="__codelineno-45-7" name="__codelineno-45-7" href="#__codelineno-45-7"></a><span class="kn">import</span><span class="w"> </span><span class="nn">istia.st.users.*</span><span class="p">;</span>
+<a id="__codelineno-45-8" name="__codelineno-45-8" href="#__codelineno-45-8"></a>
+<a id="__codelineno-45-9" name="__codelineno-45-9" href="#__codelineno-45-9"></a><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">InfosLoginAction</span>
+<a id="__codelineno-45-10" name="__codelineno-45-10" href="#__codelineno-45-10"></a><span class="w">  </span><span class="kd">extends</span><span class="w"> </span><span class="n">Action</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-45-11" name="__codelineno-45-11" href="#__codelineno-45-11"></a>
+<a id="__codelineno-45-12" name="__codelineno-45-12" href="#__codelineno-45-12"></a><span class="w">  </span><span class="kd">public</span><span class="w"> </span><span class="n">ActionForward</span><span class="w"> </span><span class="nf">execute</span><span class="p">(</span><span class="n">ActionMapping</span><span class="w"> </span><span class="n">mapping</span><span class="p">,</span><span class="w"> </span><span class="n">ActionForm</span><span class="w"> </span><span class="n">form</span><span class="p">,</span>
+<a id="__codelineno-45-13" name="__codelineno-45-13" href="#__codelineno-45-13"></a><span class="w">                               </span><span class="n">HttpServletRequest</span><span class="w"> </span><span class="n">request</span><span class="p">,</span><span class="w"> </span><span class="n">HttpServletResponse</span><span class="w"> </span><span class="n">response</span><span class="p">)</span><span class="w"> </span><span class="kd">throws</span><span class="w"> </span><span class="n">IOException</span><span class="p">,</span><span class="n">ServletException</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-45-14" name="__codelineno-45-14" href="#__codelineno-45-14"></a>
+<a id="__codelineno-45-15" name="__codelineno-45-15" href="#__codelineno-45-15"></a><span class="w">     </span><span class="c1">// moet de informatie weergeven die bij een login hoort</span>
+<a id="__codelineno-45-16" name="__codelineno-45-16" href="#__codelineno-45-16"></a>
+<a id="__codelineno-45-17" name="__codelineno-45-17" href="#__codelineno-45-17"></a><span class="w">     </span><span class="c1">// de informatie wordt opgehaald uit de controller-servlet</span>
+<a id="__codelineno-45-18" name="__codelineno-45-18" href="#__codelineno-45-18"></a><span class="w">     </span><span class="c1">// info=(ActionErrors fouten, gebruikers u, LoginBean[] tLogins)</span>
+<a id="__codelineno-45-19" name="__codelineno-45-19" href="#__codelineno-45-19"></a><span class="w">    </span><span class="n">Object</span><span class="o">[]</span><span class="w"> </span><span class="n">infos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="p">(</span><span class="n">Quiest2ActionServlet</span><span class="p">)</span><span class="k">this</span><span class="p">.</span><span class="na">getServlet</span><span class="p">()).</span><span class="na">getInfos</span><span class="p">();</span>
+<a id="__codelineno-45-20" name="__codelineno-45-20" href="#__codelineno-45-20"></a>
+<a id="__codelineno-45-21" name="__codelineno-45-21" href="#__codelineno-45-21"></a><span class="w">     </span><span class="c1">// zijn er initialisatiefouten opgetreden?</span>
+<a id="__codelineno-45-22" name="__codelineno-45-22" href="#__codelineno-45-22"></a><span class="w">    </span><span class="n">ActionErrors</span><span class="w"> </span><span class="n">erreurs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">ActionErrors</span><span class="p">)</span><span class="w"> </span><span class="n">infos</span><span class="o">[</span><span class="mi">0</span><span class="o">]</span><span class="p">;</span>
+<a id="__codelineno-45-23" name="__codelineno-45-23" href="#__codelineno-45-23"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">erreurs</span><span class="p">.</span><span class="na">isEmpty</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-45-24" name="__codelineno-45-24" href="#__codelineno-45-24"></a><span class="w">      </span><span class="k">this</span><span class="p">.</span><span class="na">saveErrors</span><span class="p">(</span><span class="n">request</span><span class="p">,</span><span class="w"> </span><span class="n">erreurs</span><span class="p">);</span>
+<a id="__codelineno-45-25" name="__codelineno-45-25" href="#__codelineno-45-25"></a><span class="w">      </span><span class="k">return</span><span class="w"> </span><span class="n">mapping</span><span class="p">.</span><span class="na">findForward</span><span class="p">(</span><span class="s">&quot;afficherErreurs&quot;</span><span class="p">);</span>
+<a id="__codelineno-45-26" name="__codelineno-45-26" href="#__codelineno-45-26"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-45-27" name="__codelineno-45-27" href="#__codelineno-45-27"></a>
+<a id="__codelineno-45-28" name="__codelineno-45-28" href="#__codelineno-45-28"></a><span class="w">     </span><span class="c1">// Haal eerst deze login op</span>
+<a id="__codelineno-45-29" name="__codelineno-45-29" href="#__codelineno-45-29"></a><span class="w">    </span><span class="n">String</span><span class="w"> </span><span class="n">login</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">String</span><span class="p">)</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="p">(</span><span class="n">DynaActionForm</span><span class="p">)</span><span class="w"> </span><span class="n">form</span><span class="p">).</span><span class="na">get</span><span class="p">(</span><span class="s">&quot;cmbLogins&quot;</span><span class="p">);</span>
+<a id="__codelineno-45-30" name="__codelineno-45-30" href="#__codelineno-45-30"></a>
+<a id="__codelineno-45-31" name="__codelineno-45-31" href="#__codelineno-45-31"></a><span class="w">    </span><span class="c1">// hebben we iets?</span>
+<a id="__codelineno-45-32" name="__codelineno-45-32" href="#__codelineno-45-32"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">login</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-45-33" name="__codelineno-45-33" href="#__codelineno-45-33"></a><span class="w">      </span><span class="c1">// Dit klopt niet – we sturen het inlogformulier terug</span>
+<a id="__codelineno-45-34" name="__codelineno-45-34" href="#__codelineno-45-34"></a><span class="w">            </span><span class="n">DynaActionForm</span><span class="w"> </span><span class="n">formLogins</span><span class="o">=</span><span class="p">(</span><span class="n">DynaActionForm</span><span class="p">)</span><span class="w"> </span><span class="n">form</span><span class="p">;</span>
+<a id="__codelineno-45-35" name="__codelineno-45-35" href="#__codelineno-45-35"></a><span class="w">            </span><span class="n">formLogins</span><span class="p">.</span><span class="na">set</span><span class="p">(</span><span class="s">&quot;tLogins&quot;</span><span class="p">,</span><span class="n">infos</span><span class="o">[</span><span class="mi">2</span><span class="o">]</span><span class="p">);</span>
+<a id="__codelineno-45-36" name="__codelineno-45-36" href="#__codelineno-45-36"></a><span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="n">mapping</span><span class="p">.</span><span class="na">findForward</span><span class="p">(</span><span class="s">&quot;afficherLogins&quot;</span><span class="p">);</span>
+<a id="__codelineno-45-37" name="__codelineno-45-37" href="#__codelineno-45-37"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-45-38" name="__codelineno-45-38" href="#__codelineno-45-38"></a>
+<a id="__codelineno-45-39" name="__codelineno-45-39" href="#__codelineno-45-39"></a><span class="w">     </span><span class="c1">// we hebben een login – we zoeken ernaar</span>
+<a id="__codelineno-45-40" name="__codelineno-45-40" href="#__codelineno-45-40"></a><span class="w">    </span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">infosLogin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="p">)</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="p">(</span><span class="n">users</span><span class="p">)</span><span class="w"> </span><span class="n">infos</span><span class="o">[</span><span class="mi">1</span><span class="o">]</span><span class="p">).</span><span class="na">getUsersByLogin</span><span class="p">().</span><span class="na">get</span><span class="p">(</span><span class="n">login</span><span class="p">);</span>
+<a id="__codelineno-45-41" name="__codelineno-45-41" href="#__codelineno-45-41"></a>
+<a id="__codelineno-45-42" name="__codelineno-45-42" href="#__codelineno-45-42"></a><span class="w">     </span><span class="c1">// Is het gevonden?</span>
+<a id="__codelineno-45-43" name="__codelineno-45-43" href="#__codelineno-45-43"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">infosLogin</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-45-44" name="__codelineno-45-44" href="#__codelineno-45-44"></a><span class="w">      </span><span class="c1">// de login is niet gevonden – we tonen de foutpagina</span>
+<a id="__codelineno-45-45" name="__codelineno-45-45" href="#__codelineno-45-45"></a><span class="w">      </span><span class="n">ActionErrors</span><span class="w"> </span><span class="n">erreurs2</span><span class="o">=</span><span class="k">new</span><span class="w"> </span><span class="n">ActionErrors</span><span class="p">();</span>
+<a id="__codelineno-45-46" name="__codelineno-45-46" href="#__codelineno-45-46"></a><span class="w">      </span><span class="n">erreurs2</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="n">ActionErrors</span><span class="p">.</span><span class="na">GLOBAL_ERROR</span><span class="p">,</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ActionError</span><span class="p">(</span><span class="s">&quot;loginInconnu&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">login</span><span class="p">));</span>
+<a id="__codelineno-45-47" name="__codelineno-45-47" href="#__codelineno-45-47"></a><span class="w">      </span><span class="k">this</span><span class="p">.</span><span class="na">saveErrors</span><span class="p">(</span><span class="n">request</span><span class="p">,</span><span class="w"> </span><span class="n">erreurs2</span><span class="p">);</span>
+<a id="__codelineno-45-48" name="__codelineno-45-48" href="#__codelineno-45-48"></a><span class="w">      </span><span class="k">return</span><span class="w"> </span><span class="n">mapping</span><span class="p">.</span><span class="na">findForward</span><span class="p">(</span><span class="s">&quot;afficherErreurs&quot;</span><span class="p">);</span>
+<a id="__codelineno-45-49" name="__codelineno-45-49" href="#__codelineno-45-49"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-45-50" name="__codelineno-45-50" href="#__codelineno-45-50"></a>
+<a id="__codelineno-45-51" name="__codelineno-45-51" href="#__codelineno-45-51"></a><span class="w">     </span><span class="c1">// de login is gevonden – de gevonden gegevens worden in de verzoek-URL geplaatst</span>
+<a id="__codelineno-45-52" name="__codelineno-45-52" href="#__codelineno-45-52"></a><span class="w">    </span><span class="n">String</span><span class="w"> </span><span class="n">titre</span><span class="o">=</span><span class="s">&quot;Application QuiEst - login[&quot;</span><span class="o">+</span><span class="n">login</span><span class="o">+</span><span class="s">&quot;]&quot;</span><span class="p">;</span>
+<a id="__codelineno-45-53" name="__codelineno-45-53" href="#__codelineno-45-53"></a><span class="w">    </span><span class="n">InfosLoginBean</span><span class="w"> </span><span class="n">infosLoginBean</span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">InfosLoginBean</span><span class="p">(</span><span class="n">titre</span><span class="p">,</span><span class="n">infosLogin</span><span class="p">);</span>
+<a id="__codelineno-45-54" name="__codelineno-45-54" href="#__codelineno-45-54"></a><span class="w">    </span><span class="n">request</span><span class="p">.</span><span class="na">setAttribute</span><span class="p">(</span><span class="s">&quot;infosLoginBean&quot;</span><span class="p">,</span><span class="n">infosLoginBean</span><span class="p">);</span>
+<a id="__codelineno-45-55" name="__codelineno-45-55" href="#__codelineno-45-55"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">mapping</span><span class="p">.</span><span class="na">findForward</span><span class="p">(</span><span class="s">&quot;afficherInfos&quot;</span><span class="p">);</span>
+<a id="__codelineno-45-56" name="__codelineno-45-56" href="#__codelineno-45-56"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-45-57" name="__codelineno-45-57" href="#__codelineno-45-57"></a>
+<a id="__codelineno-45-58" name="__codelineno-45-58" href="#__codelineno-45-58"></a><span class="p">}</span>
+</code></pre></div>
+<p>De methode <code>**execute</code>** werkt als volgt:</p>
+<ul>
+  <li>de informatie wordt opgehaald die door de Struts-controller tijdens de initialisatie is verzameld. Als de controller fouten heeft geregistreerd, wordt de uitvoering hier gestopt en wordt gevraagd om deze fouten weer te geven.
+  </li>
+  <li>Er wordt gecontroleerd of er daadwerkelijk een login is. Als de gebruiker het formulier voor het kiezen van een login heeft doorlopen, is de login aanwezig. Maar de gebruiker kan de URL van de actie ook rechtstreeks in zijn browser invoeren zonder parameters door te geven. Als er geen login is, wordt de lijst met logins opnieuw weergegeven.
+  </li>
+  <li>Als er een login is, worden de gegevens opgevraagd die gekoppeld zijn aan de businessklasse `<b>users`</b>. Als deze de gezochte login niet vindt, wordt de foutpagina weergegeven. Anders wordt een object <b>InfosLoginBean </b>aangemaakt om daarin de informatie op te nemen die de weergave <b>infos.jsp</b> nodig heeft. Dit object wordt in de query geplaatst en de pagina <b>infos.jsp</b> wordt weergegeven.
+  </li>
+</ul>
+
+<h2 id="77-implementatie">7.7. <span style="color: #4f81bd">Implementatie</span></h2>
+<p>De boomstructuur van de applicatie is als volgt:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000012B000000577637973F.png" width="299" height="87" style="display:inline-block; margin:4px;width:7.909cm;height:2.302cm;" class="odt-zoomable" data-zoom-src="images/100000000000012B000000577637973F.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000010E000000540147A734.png" width="270" height="84" style="display:inline-block; margin:4px;width:7.142cm;height:2.223cm;" class="odt-zoomable" data-zoom-src="images/100000000000010E000000540147A734.png" /></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000012E000000536F159173.png" width="302" height="83" style="display:inline-block; margin:4px;width:7.989cm;height:2.196cm;" class="odt-zoomable" data-zoom-src="images/100000000000012E000000536F159173.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000011C0000005644E66EE4.png" width="284" height="86" style="display:inline-block; margin:4px;width:7.512cm;height:2.275cm;" class="odt-zoomable" data-zoom-src="images/100000000000011C0000005644E66EE4.png" /></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000148000000C85353D3C8.png" width="328" height="200" style="display:inline-block; margin:4px;width:8.677cm;height:5.292cm;" class="odt-zoomable" data-zoom-src="images/1000000000000148000000C85353D3C8.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000001BA000000990D242A8A.png" width="442" height="153" style="display:inline-block; margin:4px;width:11.693cm;height:4.048cm;" class="odt-zoomable" data-zoom-src="images/10000000000001BA000000990D242A8A.png" /></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000016A000000D6F1FF40CE.png" width="362" height="214" style="display:inline-block; margin:4px;width:9.576cm;height:5.662cm;" class="odt-zoomable" data-zoom-src="images/100000000000016A000000D6F1FF40CE.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
+
+<h2 id="78-conclusie">7.8. <span style="color: #4f81bd">Conclusie</span></h2>
+<p>We hebben Struts gebruikt in een realistische toepassing met een businessklasse. Daarnaast hebben we aangetoond dat er bijzondere aandacht moet worden besteed aan het verzoek dat door een client wordt verzonden en dat er geen aannames mogen worden gedaan over de aard ervan. Een verzoek kan van alles zijn en elke toepassing moet eerst de geldigheid ervan controleren.</p>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner">
+
+      <div>
+        <a href="https://stahe.github.io" target="_blank">
+          https://stahe.github.io
+        </a>
+        <br>
+        Deze cursus-tutorial, geschreven door <strong>Serge Tahé</strong>, wordt aan het publiek ter beschikking gesteld volgens de voorwaarden van de
+        <em>Creative Commons-licentie Naamsvermelding – Geen commercieel gebruik –
+        Gelijk delen 3.0 ongewijzigd</em>.
+
+      </div>
+
+    </div>
+  </div>
+
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.sections", "navigation.indexes", "navigation.expand", "toc.integrate", "navigation.top"], "search": "assets/javascripts/workers/search.7a47a382.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.e71a0d61.min.js"></script>
+      
+        <script src="javascripts/focus.js"></script>
+      
+    
+  </body>
+</html>

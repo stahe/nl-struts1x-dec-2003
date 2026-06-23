@@ -1,0 +1,1155 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Inleiding tot STRUTS 1.x aan de hand van voorbeelden">
+      
+      
+        <meta name="author" content="Serge Tahé">
+      
+      
+        <link rel="canonical" href="https://stahe.github.io/nl-struts1x-dec-2003/algemeen.html">
+      
+      
+        <link rel="prev" href="index.html">
+      
+      
+        <link rel="next" href="de-struts-toepassing-personeel.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.0">
+    
+    
+      
+        <title>1. Algemeen - Inleiding tot STRUTS 1.x aan de hand van voorbeelden</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.618322db.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EBZC3JVJNR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var siteName = "Inleiding tot STRUTS 1.x aan de hand van voorbeelden";
+    gtag('config', 'G-EBZC3JVJNR', {
+        'page_title': siteName
+    });
+  </script>
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#1-algemeen" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="index.html" title="Inleiding tot STRUTS 1.x aan de hand van voorbeelden" class="md-header__button md-logo" aria-label="Inleiding tot STRUTS 1.x aan de hand van voorbeelden" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Inleiding tot STRUTS 1.x aan de hand van voorbeelden
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              1. Algemeen
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Overschakelen naar donkere modus"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Overschakelen naar donkere modus" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Overschakelen naar lichte modus"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Overschakelen naar lichte modus" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://stahe.github.io/nl-struts1x-dec-2003" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="Inleiding tot STRUTS 1.x aan de hand van voorbeelden" class="md-nav__button md-logo" aria-label="Inleiding tot STRUTS 1.x aan de hand van voorbeelden" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Inleiding tot STRUTS 1.x aan de hand van voorbeelden
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://stahe.github.io/nl-struts1x-dec-2003" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Welkom
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Algemeen
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="algemeen.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Algemeen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#11-doelstellingen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1. Doelstellingen
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-het-mvc-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2. Het MVC-model
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-een-ontwikkelingsaanpak-mvc-met-behulp-van-servlets-en-paginas-jsp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3. Een ontwikkelingsaanpak MVC met behulp van servlets en pagina’s JSP
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-de-ontwikkelingsaanpak-struts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4. De ontwikkelingsaanpak STRUTS
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.4. De ontwikkelingsaanpak STRUTS">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#141-de-ontwikkelingsmethode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4.1. De ontwikkelingsmethode
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#142-de-ontwikkeltools-van-struts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4.2. De ontwikkeltools van STRUTS
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-implementatie-van-een-struts-applicatie" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.5. Implementatie van een Struts-applicatie
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="de-struts-toepassing-personeel.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. De Struts-toepassing ‘personeel’
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="verwerking-van-het-formulier-door-de-controller.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Verwerking van het formulier door de controller
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="gebruik-van-dynamische-formulieren.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Gebruik van dynamische formulieren
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="dynamische-formulieren-met-integriteitsbeperkingen.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Dynamische formulieren met integriteitsbeperkingen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="formulieren-html.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Formulieren HTML
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="-toepassing-quiest.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7.  Toepassing QuiEst
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="een-plug-in-maken.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Een plug-in maken
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="gebruik-van-een-gegevensbron.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Gebruik van een gegevensbron
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="bijlagen.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Bijlagen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="1-algemeen">1. <span style="color: #365f91">Algemeen</span></h1>
+<p>De PDF van het document is beschikbaar |<a href="https://1drv.ms/b/c/f53a919f43d27eb5/IQA9RL3kcearRIZArYjJuDczAW3YvMR--U8GEZ2-bVRJpi4?e=mlk0xthttps://1drv.ms/b/c/f53a919f43d27eb5/IQA9RL3kcearRIZArYjJuDczAW3YvMR--U8GEZ2-bVRJpi4?e=mlk0xt">HIER</a>|.</p>
+<h2 id="11-doelstellingen">1.1. <span style="color: #4f81bd">Doelstellingen</span></h2>
+<p>Hier willen we een ontwikkelingsmethode ontdekken die <strong>STRUTS</strong> heet. Jakarta Struts is een project van de Apache Software Foundation (www.apache.org) dat tot doel heeft een standaardframework te bieden voor de ontwikkeling van webapplicaties in Java volgens de zogenaamde MVC-architectuur (Model-View-Controller). </p>
+<h2 id="12-het-mvc-model">1.2. <span style="color: #4f81bd">Het MVC-model</span></h2>
+<p>Het MVC-model streeft ernaar de presentatie-, verwerkings- en gegevenslaag van elkaar te scheiden. Een webapplicatie die aan dit model voldoet, zal als volgt zijn opgebouwd:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000363000000855375987C.png" width="434" height="67" style="display:inline-block; margin:4px;width:11.471cm;height:1.76cm;" class="odt-zoomable" data-zoom-src="images/1000000000000363000000855375987C.png" /></td></tr></table>
+
+<p>Een dergelijke architectuur wordt een drielagige of 3-tier-architectuur genoemd:</p>
+<ul>
+<li>de gebruikersinterface is de V (de weergave)</li>
+<li>de applicatielogica is de C (de controller)</li>
+<li>de gegevensbronnen zijn de M (het model)</li>
+</ul>
+<p><strong>De gebruikersinterface</strong> is vaak een webbrowser, maar het kan ook een zelfstandige applicatie zijn die via het netwerk verzoeken HTTP naar de webservice stuurt en de resultaten die deze terugstuurt, opmaakt. De <strong>applicatielogica</strong> bestaat uit scripts die de verzoeken van de gebruiker verwerken. <strong>De gegevensbron</strong> is vaak een database, maar het kunnen ook eenvoudige platte bestanden zijn, een directory LDAP, een externe webservice, ... De ontwikkelaar doet er goed aan een grote onafhankelijkheid tussen deze drie entiteiten te handhaven, zodat als er één verandert, de andere twee niet of nauwelijks hoeven te veranderen. </p>
+<p>Wanneer men dit model wil toepassen met servlets en JSP-pagina’s, ontstaat de volgende architectuur:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000004E200000213F96D6913.png" width="625" height="266" style="display:inline-block; margin:4px;width:16.536cm;height:7.026cm;" class="odt-zoomable" data-zoom-src="images/10000000000004E200000213F96D6913.png" /></td></tr></table>
+
+<p>In het blok [Logique Applicative] onderscheiden we</p>
+<ul>
+<li>de servlet, die de toegangspoort tot de applicatie vormt en ook wel <strong>controller</strong> wordt genoemd</li>
+<li>het blok [Classes métier], dat de Java-klassen bevat die nodig zijn voor de logica van de applicatie.</li>
+<li>het blok [Classes d&#x27;accès aux données], dat de Java-klassen bevat die nodig zijn om de gegevens te verkrijgen die de servlet nodig heeft, vaak persistente gegevens (BD, bestanden, service WEB, ...)</li>
+<li>het blok met pagina&#x27;s JSP dat de weergaven van de applicatie vormt. </li>
+</ul>
+<h2 id="13-een-ontwikkelingsaanpak-mvc-met-behulp-van-servlets-en-paginas-jsp">1.3. <span style="color: #4f81bd">Een ontwikkelingsaanpak MVC met behulp van servlets en pagina’s JSP</span></h2>
+<p>We hebben een aanpak gedefinieerd voor de ontwikkeling van Java-webapplicaties die voldoet aan het voorgaande model MVC. We herhalen deze hier.</p>
+<ol>
+<li>We beginnen met het definiëren van alle weergaven van de applicatie. Dit zijn de webpagina’s die aan de gebruiker worden getoond. We plaatsen ons dus in het perspectief van de gebruiker om de weergaven te ontwerpen. Er worden drie soorten weergaven onderscheiden:<ul>
+<li>het invoerformulier, dat bedoeld is om informatie van de gebruiker te verkrijgen. Dit formulier beschikt doorgaans over een knop om de ingevoerde informatie naar de server te verzenden.</li>
+<li>de responspagina, die uitsluitend dient om informatie aan de gebruiker te verstrekken. Deze bevat vaak een link waarmee de gebruiker de applicatie kan voortzetten op een andere pagina.</li>
+<li>de gemengde pagina: de servlet heeft een pagina met door haar gegenereerde informatie naar de client verzonden. Diezelfde pagina zal door de client worden gebruikt om andere informatie aan de servlet te verstrekken.</li>
+</ul>
+</li>
+</ol>
+<ol start="2">
+  <li>Elke weergave leidt tot een pagina JSP. Voor elk van deze pagina’s:
+    <ul>
+      <li>bepalen we hoe de pagina eruitziet
+      </li>
+      <li>bepalen we welke delen ervan dynamisch zijn:
+        <ul>
+          <li>de informatie voor de gebruiker die door de servlet als parameters aan de weergave JSP moet worden verstrekt
+          </li>
+          <li>de invoergegevens die ter verwerking naar de servlet moeten worden verzonden. Deze moeten deel uitmaken van een formulier HTML.
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+</ol>
+
+<ol start="3">
+  <li>We kunnen de invoer en uitvoer van elke weergave schematisch weergeven 
+  </li>
+</ol>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000002EC0000006DC9254038.png" width="374" height="55" style="display:inline-block; margin:4px;width:9.895cm;height:1.443cm;" class="odt-zoomable" data-zoom-src="images/10000000000002EC0000006DC9254038.png" /></td></tr></table>
+
+<ol>
+    <ul>
+      <li>De invoer bestaat uit de gegevens die de servlet aan de pagina JSP moet leveren, hetzij in de verzoek (request), hetzij in de sessie (session). 
+      </li>
+      <li>De uitgangen zijn de gegevens die de pagina JSP aan de servlet moet leveren. Ze maken deel uit van een formulier HTML en de servlet haalt ze op via een bewerking van het type <b>request.getparameter(...)</b>.
+      </li>
+    </ul>
+</ol>
+
+<ol start="4">
+  <li>We zullen de Java/JSP-code voor elke weergave schrijven. Deze zal meestal de volgende vorm hebben:
+  </li>
+</ol>
+
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="err">&lt;</span>%@ page ... %&gt;    // meest gebruikte klasse-importen
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="err">&lt;</span>%!
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>     // instantievariabelen van de pagina JSP (=globale variabelen)
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>     // alleen nodig als de pagina JSP methoden heeft die variabelen delen (zeldzaam)     
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    ...    
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>%&gt;
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="err">&lt;</span>%
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>     // ophalen van gegevens die door de servlet zijn verzonden
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>     // hetzij in het verzoek (request), hetzij in de sessie (session)
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    ...
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>%&gt;
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="p">&lt;</span><span class="nt">html</span><span class="p">&gt;</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>...
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>         // hier wordt getracht de Java-code te minimaliseren
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="p">&lt;/</span><span class="nt">html</span><span class="p">&gt;</span>
+</code></pre></div>
+<ol start="5">
+  <li>Vervolgens kunnen we overgaan tot de eerste tests. De hieronder beschreven implementatiemethode is specifiek voor de Tomcat-server:
+  </li>
+</ol>
+
+<ol>
+    <ul>
+      <li>de applicatiecontext moet worden aangemaakt in het Tomcat-bestand <b>server.xml</b>. We kunnen beginnen met het testen van deze context. Laten we deze context <b>C</b> noemen en de bijbehorende map <b>DC</b>. We maken een statisch bestand <b>test.html</b> aan en plaatsen dit in de map <b>DC</b>. Nadat we Tomcat hebben gestart, roepen we met een browser de pagina URL<b> http://localhost:8080/DC/test.html</b> op.
+      </li>
+      <li>Elke pagina JSP kan worden getest. Als een pagina JSP de naam <b>formulaire.jsp</b> heeft, dan vragen we met een browser de pagina URL<b> http://localhost:8080/DC/formulaire.jsp</b> op. De pagina JSP verwacht waarden van de servlet die haar aanroept. Omdat we deze hier rechtstreeks aanroepen, ontvangt de servlet de verwachte parameters niet. Om de tests toch mogelijk te maken, initialiseren we de verwachte parameters zelf in de pagina JSP met behulp van constanten. Met deze eerste tests kunnen we controleren of de pagina&#x27;s JSP syntactisch correct zijn.
+      </li>
+    </ul>
+</ol>
+
+<ol start="6">
+  <li>Vervolgens schrijven we de code van de servlet. Deze heeft twee duidelijk verschillende methoden:
+  </li>
+</ol>
+
+<ol>
+    <ul>
+      <li>de methode <b>init, </b>die dient om:
+        <ul>
+          <li>het ophalen van de configuratieparameters van de applicatie uit het bijbehorende bestand <b>web.xml</b>
+          </li>
+          <li>eventueel instanties aan te maken van businessklassen die de servlet later zal gebruiken
+          </li>
+          <li>het beheren van een eventuele lijst met initialisatiefouten die aan toekomstige gebruikers van de applicatie zal worden teruggestuurd. Dit foutbeheer kan zelfs zo ver gaan dat er een e-mail naar de beheerder van de applicatie wordt gestuurd om hem te waarschuwen voor een storing
+          </li>
+        </ul>
+      </li>
+      <li>de methode <b>doGet </b>of <b>doPost, </b>afhankelijk van de manier waarop de servlet haar parameters van haar clients ontvangt. Als de servlet meerdere formulieren verwerkt, is het raadzaam dat elk formulier een stukje informatie verstuurt waarmee het uniek kan worden geïdentificeerd. Dit kan worden gedaan door middel van een verborgen veld in het formulier van het type <b>&lt;input type=&quot;hidden&quot; name=&quot;action&quot; value=&quot;...&quot;&gt;</b>. De servlet kan beginnen met het uitlezen van de waarde van deze parameter en vervolgens de verwerking van het verzoek delegeren aan een interne, privé-methode die verantwoordelijk is voor het verwerken van dit soort verzoeken.
+      </li>
+      <li>Probeer zo min mogelijk bedrijfslogica in de servlet te plaatsen. Daar is deze niet voor bedoeld. De servlet is een soort teamleider (controller) die verzoeken van zijn klanten (webklanten) ontvangt en deze laat uitvoeren door de meest geschikte personen (de bedrijfsklassen). Bij het schrijven van de servlet wordt de interface van de te schrijven businessklassen bepaald (constructors, methoden). Dit geldt als deze businessklassen nog moeten worden gebouwd. Als ze al bestaan, moet de servlet zich aanpassen aan de bestaande interface.
+      </li>
+      <li>De code van de servlet wordt gecompileerd.
+      </li>
+    </ul>
+</ol>
+
+<ol>
+  <li>We schrijven het raamwerk van de businessklassen die nodig zijn voor de servlet. Als de servlet bijvoorbeeld gebruikmaakt van een object van het type <b>proxyArticles </b>en deze klasse een methode <b>getCodes</b> moet hebben die een lijst (ArrayList) met tekenreeksen retourneert, volstaat het in eerste instantie om het volgende te schrijven:
+  </li>
+</ol>
+
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>public<span class="w"> </span>ArrayList<span class="w"> </span>getCodes<span class="o">(){</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span>String<span class="o">[]</span><span class="w"> </span><span class="nv">codes</span><span class="o">=</span><span class="w"> </span><span class="o">{</span><span class="s2">&quot;code1&quot;</span>,<span class="s2">&quot;code2&quot;</span>,<span class="s2">&quot;code3&quot;</span><span class="o">}</span><span class="p">;</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span>ArrayList<span class="w"> </span><span class="nv">aCodes</span><span class="o">=</span>new<span class="w"> </span>ArrayList<span class="o">()</span><span class="p">;</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">    </span><span class="k">for</span><span class="o">(</span>int<span class="w"> </span><span class="nv">i</span><span class="o">=</span><span class="m">0</span><span class="p">;</span>i&lt;codes.length<span class="p">;</span>i++<span class="o">){</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">        </span>aCodes.add<span class="o">(</span>codes<span class="o">[</span>i<span class="o">])</span><span class="p">;</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">    </span><span class="o">}</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span>aCodes<span class="p">;</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="o">}</span>
+</code></pre></div>
+<ol>
+  <li>Vervolgens kunnen we overgaan tot het testen van de servlet.
+  </li>
+</ol>
+
+<ol>
+    <ul>
+      <li>Het configuratiebestand <b>web.xml </b>van de applicatie moet worden aangemaakt. Dit bestand moet alle informatie bevatten die de <b>init-methode</b> van de servlet verwacht (&lt;init-param&gt;). Daarnaast stellen we de URL in waarmee de hoofd-servlet bereikbaar is (&lt;servlet-mapping&gt;).
+      </li>
+      <li>Alle benodigde klassen (servlet, bedrijfsspecifieke klassen) worden in <b>WEB-INF/classes</b> geplaatst.
+      </li>
+      <li>Alle benodigde klassenbibliotheken (.jar) worden in <b>WEB-INF/lib</b> geplaatst<b>. </b>Deze bibliotheken kunnen bedrijfsspecifieke klassen, stuurprogramma’s JDBC, enz. bevatten.
+      </li>
+      <li>De weergaven JSP worden in de hoofdmap van de applicatie of in een aparte map geplaatst. Hetzelfde geldt voor de overige bronnen (html, afbeeldingen, geluid, video’s, ...)
+      </li>
+      <li>Zodra dit is gebeurd, wordt de applicatie getest en worden de eerste fouten verholpen. Aan het einde van deze fase is de architectuur van de applicatie operationeel. Deze testfase kan lastig zijn, aangezien er bij Tomcat geen debugging-tool beschikbaar is. Hiervoor zou Tomcat zelf moeten zijn geïntegreerd in een ontwikkeltool (JBuilder Developer, Sun One Studio, ...). We kunnen gebruikmaken van <b>System.out.println(&quot;....&quot;)</b>-instructies die in het Tomcat-venster schrijven. Het eerste wat we moeten controleren, is of de methode <b>init </b>alle gegevens uit het bestand <b>web.xml</b> correct ophaalt. Hiervoor kunnen we de waarden ervan in het Tomcat-venster weergeven. Op dezelfde manier controleren we of de methoden <b>doGet </b>en <b>doPost </b>de parameters van de verschillende formulieren HTML van de applicatie correct ophalen.
+      </li>
+    </ul>
+</ol>
+
+<p>We schrijven de businessklassen die de servlet nodig heeft. Dit is doorgaans de klassieke ontwikkeling van een Java-klasse, die meestal onafhankelijk is van een webapplicatie. Deze wordt eerst buiten deze omgeving getest, bijvoorbeeld met een console-applicatie. Wanneer een businessklasse is geschreven, kunnen we deze integreren in de implementatiearchitectuur van de webapplicatie en controleren of deze correct is geïntegreerd. Dit proces wordt voor elke businessklasse herhaald.</p>
+<h2 id="14-de-ontwikkelingsaanpak-struts">1.4. <span style="color: #4f81bd">De ontwikkelingsaanpak STRUTS</span></h2>
+<p>De bedenkers van de STRUTS-methodologie hebben getracht een standaard ontwikkelingsmethode te definiëren die voldoet aan de MVC-architectuur voor in Java geschreven webapplicaties. Het STRUTS-project omvat twee aspecten:</p>
+<ul>
+  <li>de ontwikkelingsmethode. We zullen zien dat deze vrij dicht in de buurt komt van de hierboven beschreven methode voor JSP-servlets en -pagina’s
+  </li>
+  <li>de hulpmiddelen waarmee we deze ontwikkelingsmethode kunnen toepassen. Dit zijn bibliotheken met Java-klassen die te vinden zijn op de website van de Apache Foundation (www.apache.org).
+  </li>
+</ul>
+
+<h3 id="141-de-ontwikkelingsmethode">1.4.1. <span style="color: #4f81bd">De ontwikkelingsmethode</span></h3>
+<p>De architectuur MVC die door STRUTS wordt gebruikt, is als volgt:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000565000002389752E5C0.png" width="643" height="264" style="display:inline-block; margin:4px;width:17cm;height:6.99cm;" class="odt-zoomable" data-zoom-src="images/1000000000000565000002389752E5C0.png" /></td></tr></table>
+
+<ul>
+  <li>De controller vormt het hart van de applicatie. Alle verzoeken van de client lopen via de controller. Het is een generieke servlet die door STRUTS wordt geleverd. In sommige gevallen kan het nodig zijn om hier een afgeleide van te maken. Voor eenvoudige gevallen is dit niet nodig. Deze generieke servlet haalt de benodigde informatie uit een bestand dat meestal <b>struts-config.xml</b> heet.
+  </li>
+  <li>Als het verzoek van de klant formulierparameters bevat, worden deze in een <b>Bean-object</b> geplaatst. Een klasse wordt <b>een Bean-klasse</b> genoemd als deze voldoet aan bepaalde constructieregels die we later zullen bespreken. De <b>Bean-objecten </b>die in de loop van de tijd op deze manier worden aangemaakt, worden opgeslagen in de sessie of het verzoek van de klant. Dit is configureerbaar. Ze hoeven niet opnieuw te worden aangemaakt als ze al bestaan.
+  </li>
+  <li>In het configuratiebestand <b>struts-config.html </b>wordt aan elke URL die programmatisch moet worden verwerkt (en dus niet overeenkomt met een weergave JSP die rechtstreeks kan worden opgevraagd) bepaalde informatie gekoppeld:
+    <ul>
+      <li><b>de naam van de Action</b>-klasse die verantwoordelijk is voor de verwerking van het verzoek. Ook hier kan het geïnstantieerde <b>Action-object </b>worden bewaard in de sessie of het verzoek.
+      </li>
+      <li>als de aangevraagde URL is geconfigureerd (bijvoorbeeld bij het verzenden van een formulier naar de controller), wordt de naam van <b>de bean </b>vermeld die verantwoordelijk is voor het opslaan van de formuliergegevens.
+      </li>
+    </ul>
+  </li>
+  <li>Op basis van deze informatie uit het configuratiebestand kan de controller bij ontvangst van een URL-verzoek van een client bepalen of er een bean moet worden aangemaakt en welke. Zodra de bean is geïnstantieerd, kan deze controleren of de gegevens die hij heeft opgeslagen en die afkomstig zijn uit het formulier, geldig zijn of niet. Een methode van de bean met de naam <b>`validate` </b>wordt automatisch aangeroepen door de controller. De bean wordt door de ontwikkelaar geïmplementeerd. Deze plaatst dus in de methode <b>`validate` </b>de code die de geldigheid van de formuliergegevens controleert. Als de gegevens ongeldig blijken te zijn, gaat de controller niet verder. Hij draagt het stokje over aan een weergave waarvan hij de naam in zijn configuratiebestand vindt. De uitwisseling is dan voltooid. Opgemerkt moet worden dat de ontwikkelaar kan aangeven dat de geldigheid van het formulier niet moet worden gecontroleerd. Dit doet hij ook in het bestand <b>struts-config.html</b>. In dat geval roept de controller de methode <b>`validate` </b>van de bean niet aan.
+  </li>
+  <li>Als de gegevens van de bean correct zijn, of als er geen controle plaatsvindt, of als er geen bean is, draagt de controller het over aan het object van het type <b>Action </b>dat gekoppeld is aan het bestand URL. Dit doet hij door de methode <b>`execute`</b> van dit object aan te roepen, waarbij hij de referentie van de bean doorgeeft die hij eventueel heeft aangemaakt. Hier voert de ontwikkelaar de benodigde bewerkingen uit: hij zal eventueel gebruik moeten maken van businessklassen of klassen voor gegevenstoegang. Aan het einde van de verwerking geeft <b>het Action-object </b>de naam van de weergave terug aan de controller, die deze als antwoord naar de client moet sturen.
+  </li>
+  <li>De controller verstuurt dit antwoord. De communicatie met de client is voltooid.
+  </li>
+</ul>
+
+<p>De ontwikkelmethodologie STRUTS begint vorm te krijgen:</p>
+<ul>
+  <li>de definitie van de weergaven. Er wordt onderscheid gemaakt tussen weergaven die formulieren zijn en de overige. 
+    <ul>
+      <li>Elke formulierweergave leidt tot een definitie in het bestand <b>struts-config.xml</b>. Daarin worden de volgende gegevens gedefinieerd:
+        <ul>
+          <li>de naam van de <b>Bean-klasse </b>die de gegevens van het formulier zal bevatten, evenals de aanduiding of de gegevens al dan niet moeten worden gecontroleerd. Als ze moeten worden gecontroleerd en ongeldig blijken te zijn, moet worden aangegeven welke weergave in dat geval als antwoord naar de client moet worden verzonden.
+          </li>
+          <li>de naam van de <b>Action-klasse </b>die verantwoordelijk is voor de verwerking van het formulier.
+          </li>
+          <li>de naam van alle weergaven die naar de klant kunnen worden verzonden zodra het verzoek is verwerkt. De <b>Action-klasse </b>kiest er een uit, afhankelijk van het resultaat van de verwerking.
+          </li>
+        </ul>
+      </li>
+      <li>Elke weergave komt overeen met een pagina JSP. We zullen zien dat in de weergaven, met name de formulierweergaven, soms gebruik wordt gemaakt van een bibliotheek met Struts-specifieke tags.
+      </li>
+    </ul>
+  </li>
+  <li>het schrijven van de JavaBean-klassen die bij de formulierweergaven horen
+  </li>
+  <li>het schrijven van de <b>Action</b>-klassen die verantwoordelijk zijn voor de verwerking van de formulieren
+  </li>
+  <li>het schrijven van eventuele bedrijfs- of gegevenstoegangsklassen
+  </li>
+</ul>
+
+<h3 id="142-de-ontwikkeltools-van-struts">1.4.2. <span style="color: #4f81bd">De ontwikkeltools van STRUTS</span></h3>
+<p>Het project STRUTS is een van de projecten van de Apache Software Foundation. Een aantal van deze projecten is gebundeld onder de naam <strong>Jakarta</strong> en is beschikbaar op de URL <strong>http://jakarta.apache.org</strong>:</p>
+<p><img src="images/10000000000002C8000000D4911DDA01.png" width="680" height="202" style="width:17.988cm;height:5.355cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000002C8000000D4911DDA01.png" /></p>
+<p>Het is aan te raden deze pagina te lezen. Veel van deze projecten zijn interessant voor Java-ontwikkelaars. Als we de bovenstaande link <strong>naar Struts</strong> volgen, komen we op de startpagina van het project terecht:</p>
+<p><img src="images/10000000000003B7000000BD16CDB975.png" width="680" height="135" style="width:17.988cm;height:3.575cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000003B7000000BD16CDB975.png" /></p>
+<p>Ook hier is het raadzaam om de startpagina te lezen. Om de Java-bibliotheken van Struts te downloaden, volgen we de bovenstaande link <strong>‘Binaries</strong>’:</p>
+<p><img src="images/10000000000001280000009E44DCBC46.png" width="296" height="158" style="width:7.83cm;height:4.18cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001280000009E44DCBC46.png" /></p>
+<p>Voor Windows gebruiken we de link 1.1.zip en 1.1.tar.gz voor Unix (nov. 2003). Zodra het bestand 1.1.zip is uitgepakt, krijgen we de volgende mapstructuur:</p>
+<p><img src="images/10000000000001210000009C6783922C.png" width="289" height="156" style="width:7.645cm;height:4.128cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001210000009C6783922C.png" /></p>
+<p>In deze mapstructuur bevinden zich de Java-klassenbibliotheken die nodig zijn voor de ontwikkeling van STRUTS. Deze zijn opgeslagen in .jar- of .war-bestanden, die vergelijkbaar zijn met .zip-bestanden. Ze kunnen met dezelfde hulpprogramma’s worden geopend. De meeste benodigde bibliotheken bevinden zich in de bovenstaande map <strong>lib</strong>:</p>
+<p><img src="images/1000000000000155000001C6FB537612.png" width="341" height="454" style="width:9.021cm;height:12.01cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000155000001C6FB537612.png" /></p>
+<p>Naast de .jar-klassenbibliotheken zijn er ook .dtd-bestanden (Document Type Definition) die geldigheidsregels voor XML-bestanden bevatten. Een XML-bestand kan in zijn inhoud naar een dergelijk DTD-bestand verwijzen. Het programma (<strong>de</strong> zogenaamde <strong>parser</strong>) dat de inhoud van het bestand XML analyseert, gebruikt de validiteitsregels uit het bestand DTD waarnaar wordt verwezen om te bepalen of het bestand XML syntactisch correct is. Zo legt het bestand <strong>struts-config_1_1.dtd</strong> bijvoorbeeld de regels vast voor de opbouw van het configuratiebestand <strong>struts-config.xml</strong> voor versie 1.1 van Struts.</p>
+<p>Laten we nu eens kijken waar de verschillende elementen van de Struts-boomstructuur moeten worden geplaatst om een Struts-applicatie op de Tomcat-server te implementeren.</p>
+<h2 id="15-implementatie-van-een-struts-applicatie">1.5. <span style="color: #4f81bd">Implementatie van een Struts-applicatie</span></h2>
+<p>Een Struts-applicatie is een webapplicatie zoals elke andere. Ze volgt dus  de implementatieregels van de container waarin ze wordt uitgevoerd. Hier wordt een applicatie, die we <strong>strutspersonne</strong> zullen noemen, uitgevoerd door een Tomcat-server  versie 4.x. In de bijlage vindt u de implementatieprocedure voor Tomcat versie 5.x. We volgen hier de implementatieregels van Tomcat 4.x:</p>
+<ol>
+  <li>We definiëren de context <b>strutspersonne </b>in het configuratiebestand <b>server.xml </b>van Tomcat:
+  </li>
+</ol>
+
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>                &lt;Context path=&quot;/strutspersonne&quot; docBase=&quot;e:/data/serge/web/struts/personne&quot; /&gt;
+</code></pre></div>
+<p>Zodra dit is gebeurd, starten we Tomcat eventueel opnieuw op, zodat de nieuwe context wordt overgenomen. We kunnen de geldigheid van de context controleren door de URL <strong>http://localhost:8080/strutspersonne</strong> op te vragen:</p>
+<p><img src="images/10000000000001BD000000D7528F00B9.png" width="445" height="215" style="width:11.772cm;height:5.689cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001BD000000D7528F00B9.png" /></p>
+<p>Als we geen foutpagina krijgen, is de context correct.</p>
+<ol start="2">
+  <li>We maken in de fysieke map die bij de <b>strutspersonne</b>-context hoort, de submap <b>WEB-INF </b>aan.
+  </li>
+  <li>In de map WEB-INF van de applicatie definiëren we het configuratiebestand <b>web.xml </b>van de applicatie:
+  </li>
+</ol>
+
+<p><img src="images/10000000000001360000004DABBDF95D.png" width="310" height="77" style="width:8.2cm;height:2.037cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001360000004DABBDF95D.png" /></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="cp">&lt;?xml version=&quot;1.0&quot; encoding=&quot;ISO-8859-1&quot;?&gt;</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="cp">&lt;!DOCTYPE web-app</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="cp">    PUBLIC &quot;-//Sun Microsystems, Inc.//DTD Web Application 2.3//EN&quot;</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="cp">    &quot;http://java.sun.com/dtd/web-app_2_3.dtd&quot;&gt;</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="nt">&lt;web-app&gt;</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="w">    </span><span class="nt">&lt;servlet&gt;</span>
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="w">      </span><span class="nt">&lt;servlet-name&gt;</span>action<span class="nt">&lt;/servlet-name&gt;</span>
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="w">    </span><span class="nt">&lt;servlet-class&gt;</span>org.apache.struts.action.ActionServlet<span class="nt">&lt;/servlet-class&gt;</span>
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="w">    </span><span class="nt">&lt;init-param&gt;</span>
+<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="w">        </span><span class="nt">&lt;param-name&gt;</span>config<span class="nt">&lt;/param-name&gt;</span>
+<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="w">      </span><span class="nt">&lt;param-value&gt;</span>/WEB-INF/struts-config.xml<span class="nt">&lt;/param-value&gt;</span>
+<a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a><span class="w">    </span><span class="nt">&lt;/init-param&gt;</span>
+<a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a><span class="w">  </span><span class="nt">&lt;/servlet&gt;</span>
+<a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a>
+<a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a><span class="w">  </span><span class="nt">&lt;servlet-mapping&gt;</span>
+<a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a><span class="w">      </span><span class="nt">&lt;servlet-name&gt;</span>action<span class="nt">&lt;/servlet-name&gt;</span>
+<a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a><span class="w">    </span><span class="nt">&lt;url-pattern&gt;</span>*.do<span class="nt">&lt;/url-pattern&gt;</span>
+<a id="__codelineno-3-20" name="__codelineno-3-20" href="#__codelineno-3-20"></a><span class="w">  </span><span class="nt">&lt;/servlet-mapping&gt;</span>
+<a id="__codelineno-3-21" name="__codelineno-3-21" href="#__codelineno-3-21"></a>
+<a id="__codelineno-3-22" name="__codelineno-3-22" href="#__codelineno-3-22"></a><span class="nt">&lt;/web-app&gt;</span>
+</code></pre></div>
+<ul>
+  <li>De controllerklasse (servlet) van de applicatie is een vooraf gedefinieerde klasse van Struts, genaamd <b>ActionServlet</b>. Deze bevindt zich in het bestand <b>struts.jar</b>. Om ervoor te zorgen dat Tomcat deze klasse kan vinden, plaatsen we <b>struts.jar </b>in de map <b>&lt;tomcat&gt;\common\lib</b>, een van de mappen die Tomcat doorzoekt wanneer het naar klassen zoekt. We plaatsen daar in feite alle .jar-bestanden die zich in de map <b>&lt;struts&gt;\lib </b>bevinden, waarbij <b>&lt;struts&gt; </b>de hoofdmap van de Struts-structuur is. 
+  </li>
+</ul>
+
+<p><img src="images/1000000000000169000000C999526481.png" width="361" height="201" style="width:9.55cm;height:5.318cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000169000000C999526481.png" /></p>
+<ul>
+  <li>We plaatsen ook de bestanden <b>struts-el.jar </b>en <b>jstl.jar </b>die zich in <b>&lt;struts&gt;\contrib\struts-el\lib </b>bevinden:
+  </li>
+</ul>
+
+<p><img src="images/100000000000017B000000E499EBD4BD.png" width="379" height="228" style="width:10.026cm;height:6.033cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000017B000000E499EBD4BD.png" /></p>
+<ul>
+  <li>Hier hebben we toegang tot de webserver. Dat is niet altijd het geval. Als we een web-/Java-applicatie implementeren in een webcontainer die we niet zelf beheren, is het beter dat de applicatie alle benodigde bibliotheken zelf meebrengt. Deze moeten dan worden geplaatst in de map <b>WEB-INF/lib, </b>die we moeten aanmaken.
+  </li>
+  <li>We hebben aangegeven dat de controller een aantal gegevens nodig heeft die hij normaal gesproken vindt in een bestand <b>struts-config.xml </b>in dezelfde map als <b>web.xml</b>. De naam van dit bestand is echter instelbaar. De parameter <b>config</b>, hierboven, bepaalt deze naam.
+  </li>
+  <li>De tag <b>&lt;servlet-mapping&gt; </b>geeft aan dat de controller bereikbaar is via alle URL-bestanden die eindigen op het achtervoegsel <b>.do</b>. Deze koppeling is vereist door Struts. Deze URL-bestanden worden vervolgens gefilterd door de controller, die alleen de URL-bestanden accepteert die in zijn configuratiebestand <b>struts-config.xml</b> zijn opgegeven.
+  </li>
+</ul>
+
+<p>Voorlopig volstaat ons configuratiebestand <strong>web.xml</strong>.</p>
+<ol start="5">
+  <li>We gaan de URL <b>/main.do</b> opvragen bij de <b>strutspersonne</b>-applicatie. Op basis van het vorige bestand <b>web.xml </b>zal dit URL-bestand dus worden doorgegeven aan de servlet <b>org.apache.struts.action. </b>De klasse <b>ActionServlet </b>wordt geïnstantieerd en de methode <b>init</b> wordt aangeroepen. Deze probeert het configuratiebestand te lezen dat is gedefinieerd door de parameter <b>config</b>. Dit bestand moet dus bestaan. We maken het volgende bestand <b>struts-config.xml</b> aan:
+  </li>
+</ol>
+
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="cp">&lt;?xml version=&quot;1.0&quot; encoding=&quot;ISO-8859-1&quot; ?&gt;</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="cp">&lt;!DOCTYPE struts-config PUBLIC</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="cp">          &quot;-//Apache Software Foundation//DTD Struts Configuration 1.1//EN&quot;</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="cp">          &quot;http://jakarta.apache.org/struts/dtds/struts-config_1_1.dtd&quot;&gt;</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="nt">&lt;struts-config&gt;</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="w">    </span><span class="nt">&lt;action-mappings&gt;</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="w">      </span><span class="nt">&lt;action</span>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="w">          </span><span class="na">path=</span><span class="s">&quot;/main&quot;</span>
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="w">          </span><span class="na">parameter=</span><span class="s">&quot;/main.html&quot;</span>
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="w">          </span><span class="na">type=</span><span class="s">&quot;org.apache.struts.actions.ForwardAction&quot;</span>
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a><span class="w">      </span><span class="nt">/&gt;</span>
+<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a><span class="w">    </span><span class="nt">&lt;/action-mappings&gt;</span>
+<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a><span class="nt">&lt;/struts-config&gt;</span>
+</code></pre></div>
+<p>Merk op dat het bestand DTD van <strong>struts-config.xml</strong> niet hetzelfde is als dat van het bestand <strong>web.xml</strong>, wat aangeeft dat ze niet dezelfde structuur hebben. Voor elk URL-bestand dat de controller moet verwerken, moeten we een <strong>&lt;action&gt;</strong>-tag definiëren. Deze dient om de controller aan te geven wat hij moet doen wanneer dit URL-bestand wordt opgevraagd. Hier geven we de volgende elementen aan:</p>
+<ol>
+  <li><b>path=&quot;/main&quot;</b>: definieert de naam van de URL die door de <b>&lt;action&gt;</b>-tag is geconfigureerd. Het achtervoegsel <b>.do </b>is impliciet.
+  </li>
+  <li><b>type=&quot;org.apache.struts.actions.ForwardAction&quot;</b>: definieert de naam van de <b>Action-klasse </b>die het verzoek moet verwerken. Hier gebruiken we een vooraf gedefinieerde <b>Action-klasse </b>in Struts. Deze doet op zichzelf niets en stuurt het verzoek van de client door naar de URL die is opgegeven in <b>het parameter-attribuut</b>.
+  </li>
+  <li><b>parameter=&quot;/main.html&quot;</b>: de naam van de URL waaraan het verzoek moet worden doorgestuurd. In dit geval is het een statisch HTML-bestand.
+  </li>
+</ol>
+
+<p>Kortom, wanneer de gebruiker het URL <strong>/main.do</strong> opvraagt<strong>,</strong> krijgt hij het URL <strong>/main.html</strong>.</p>
+<ol start="5">
+  <li>Het bestand <b>main.html </b>ziet er als volgt uit:
+  </li>
+</ol>
+
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="p">&lt;</span><span class="nt">html</span><span class="p">&gt;</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    <span class="p">&lt;</span><span class="nt">head</span><span class="p">&gt;</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>      <span class="p">&lt;</span><span class="nt">title</span><span class="p">&gt;</span>Application strutspersonne<span class="p">&lt;/</span><span class="nt">title</span><span class="p">&gt;</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>  <span class="p">&lt;/</span><span class="nt">head</span><span class="p">&gt;</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>  <span class="p">&lt;</span><span class="nt">body</span><span class="p">&gt;</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>      Application strutspersonne active ....
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>  <span class="p">&lt;/</span><span class="nt">body</span><span class="p">&gt;</span>
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="p">&lt;/</span><span class="nt">html</span><span class="p">&gt;</span>
+</code></pre></div>
+<p>Dit bestand wordt in de map <strong>strutspersonne/vues</strong> van de applicatie geplaatst:</p>
+<p><img src="images/10000000000001340000006A304F9E8B.png" width="308" height="106" style="width:8.147cm;height:2.805cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001340000006A304F9E8B.png" /></p>
+<p>Je kunt dit rechtstreeks aanvragen via de <strong>URL-http://localhost:8080/strutspersonne/main.html</strong>:</p>
+<p><img src="images/100000000000021B00000075CAF57BC4.png" width="539" height="117" style="width:14.259cm;height:3.096cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000021B00000075CAF57BC4.png" /></p>
+<p>Hier <strong>is</strong> de Struts-controller van de applicatie <strong>niet in actie gekomen</strong>, aangezien deze alleen in actie komt als er een verzoek wordt gedaan voor de URL van het type <strong>*.do</strong>. In dit geval is er echter een verzoek gedaan voor de URL <strong>/vues/main.html</strong>.</p>
+<ol>
+  <li>Het eerder aangemaakte bestand <b>struts-config.xml </b>moet in dezelfde map WEB-INF worden geplaatst als het bestand <b>web.xml</b>:
+  </li>
+</ol>
+
+<p><img src="images/10000000000001360000004DABBDF95D.png" width="310" height="77" style="width:8.2cm;height:2.037cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001360000004DABBDF95D.png" /></p>
+<ol>
+  <li>We gaan nu controleren of de controller van de <b>strutspersonne-applicatie</b> correct werkt door het bestand URL <b>/main.do</b> op te vragen, nadat we, indien nodig, Tomcat opnieuw hebben opgestart.
+  </li>
+</ol>
+
+<p><img src="images/10000000000001DE00000074F290CE3D.png" width="478" height="116" style="width:12.645cm;height:3.069cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001DE00000074F290CE3D.png" /></p>
+<p>Hier is de Struts-controller in actie gekomen, aangezien we een URL van het type <strong>*.do</strong> hebben opgevraagd. We hebben inderdaad de verwachte pagina ontvangen (<strong>main.html</strong>). We beschikken dus over de basiselementen voor de werking van onze applicatie: de <strong>strutspersonne</strong>-context, de configuratiebestanden <strong>web.xml</strong> en <strong>struts-config.xml</strong>, en de Struts-bibliotheken.</p>
+<p>Wat zou er zijn gebeurd als we een URL van het type <strong>/toto.do</strong> hadden opgevraagd? Volgens het configuratiebestand <strong>web.xml</strong> van de strutspersonne-applicatie wordt dan de Struts-controller aangeroepen om deze te verwerken. Deze raadpleegt vervolgens zijn configuratiebestand <strong>struts-config.html</strong> en vindt geen configuratie voor de URL <strong>/toto</strong>. Wat doet hij dan? Laten we het eens proberen:</p>
+<p><img src="images/10000000000002C80000014D10E10263.png" width="680" height="318" style="width:17.988cm;height:8.412cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000002C80000014D10E10263.png" /></p>
+<p>We krijgen een foutpagina te zien, wat normaal lijkt. We kunnen nu beginnen met het schrijven van een applicatie.</p>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner">
+
+      <div>
+        <a href="https://stahe.github.io" target="_blank">
+          https://stahe.github.io
+        </a>
+        <br>
+        Deze cursus-tutorial, geschreven door <strong>Serge Tahé</strong>, wordt aan het publiek ter beschikking gesteld volgens de voorwaarden van de
+        <em>Creative Commons-licentie Naamsvermelding – Geen commercieel gebruik –
+        Gelijk delen 3.0 ongewijzigd</em>.
+
+      </div>
+
+    </div>
+  </div>
+
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.sections", "navigation.indexes", "navigation.expand", "toc.integrate", "navigation.top"], "search": "assets/javascripts/workers/search.7a47a382.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.e71a0d61.min.js"></script>
+      
+        <script src="javascripts/focus.js"></script>
+      
+    
+  </body>
+</html>
